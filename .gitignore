@@ -1,4 +1,5 @@
 .jac/
+jac.local.toml
 reference/
 __pycache__/
 *.pyc

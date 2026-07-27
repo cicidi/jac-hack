@@ -44,19 +44,20 @@ def:pub app -> JsxElement {
     # ---------- data ----------
 
     async def load_all -> None {
+        root spawn seed_data();
         b = root spawn get_board_state();
         boardRef.current = b.reports[0];
         board = b.reports[0];
         g = root spawn graph_snapshot();
         graph = g.reports[0];
         maybe_build();
-        # Auto-trigger welcome: show all thinking as log
         r = root spawn chat_command(message="");
         if r.reports and len(r.reports) > 0 {
             rep = r.reports[0];
-            push_chat("system", "Memory graph loaded: Tokyo Seoul Singapore + 3 Hackathons");
-            for line in rep.thinking { push_chat("thinking", str(line)); }
-            push_chat("ai", rep.reply);
+            msgs: any = [{"role": "system", "text": "🧠 Memory graph loaded: Tokyo Seoul Singapore + 3 Hackathons"}];
+            for line in rep.thinking { msgs = msgs.concat([{"role": "thinking", "text": str(line)}]); }
+            msgs = msgs.concat([{"role": "ai", "text": rep.reply}]);
+            chat = msgs;
         }
     }
 
@@ -200,12 +201,18 @@ def:pub app -> JsxElement {
     def do_finish -> None { finish_trip(); }
     def do_back -> None { back_to_world(); }
     def do_send -> None { send_chat(); }
+    async def do_seed -> None { root spawn seed_data(); push_chat("system", "Data seeded"); refresh_graph(); load_all(); }
 
     def on_board_ready(c: any) -> None {
         ctrlRef.current = c;
         maybe_build();
     }
     def on_city_click(name: str) -> None { pick_city(name); }
+
+    can with entry {
+        chat = [{"role": "system", "text": "🧠 Loading your memory graph..."}];
+        load_all();
+    }
 
     can with entry {
         chat = [{"role": "system", "text": "🧠 Loading your memory graph..."}];
@@ -308,8 +315,12 @@ def:pub app -> JsxElement {
                 <div style={chip_style(2)}>{('✓ ' if step > 2 else '') + '2. Transport'}</div>
                 <div style={chip_style(3)}>{('✓ ' if step > 3 else '') + '3. Add to Trip'}</div>
                 <div style={chip_style(4)}>{('✓ ' if step > 4 else '') + '4. Depart'}</div>
+                <button onClick={do_seed}
+                    style={{padding: '6px 12px', borderRadius: '10px', border: '1px solid rgba(255,149,0,0.4)', background: 'transparent', color: '#ff9500', cursor: 'pointer', fontSize: '12px'}}>
+                    🌱 Seed Data
+                </button>
                 <button onClick={do_reset_view}
-                    style={{marginLeft: '10px', padding: '6px 12px', borderRadius: '10px', border: '1px solid rgba(200,180,140,0.3)', background: 'transparent', color: '#aaa', cursor: 'pointer', fontSize: '12px'}}>
+                    style={{padding: '6px 12px', borderRadius: '10px', border: '1px solid rgba(200,180,140,0.3)', background: 'transparent', color: '#aaa', cursor: 'pointer', fontSize: '12px'}}>
                     🎥 Camera
                 </button>
                 <button onClick={toggle_graph_full}
@@ -351,19 +362,12 @@ def:pub app -> JsxElement {
                 {render_city_cards()}
             </div>}
 
-            {right_tab == 'content' and level == 'world' and step == 2 and options and <div style={{flex: 1, overflowY: 'auto', padding: '10px'}}>
-                <div style={{fontSize: '11px', color: '#aaa', marginBottom: '10px', lineHeight: 1.5}}>{options.summary}</div>
-                {render_category('flights', '✈️', 'Flights', options.flights)}
-                {render_category('hotels', '🏨', 'Hotels', options.hotels)}
-                {render_category('restaurants', '🍽️', 'Restaurants', options.restaurants)}
-                {render_category('attractions', '🎯', 'Attractions', options.attractions)}
-                {render_category('friends', '👋', 'Friends', options.friends)}
-                <div style={{padding: '12px 0', borderTop: '1px solid rgba(200,180,140,0.15)', marginTop: '8px'}}>
-                    <button onClick={do_depart}
-                        style={{width: '100%', padding: '12px', borderRadius: '10px', border: 'none', cursor: 'pointer', fontSize: '15px', fontWeight: 700, background: 'linear-gradient(135deg,#c9a96e,#a08040)', color: '#1a1a2e', animation: 'twPulse 1.2s infinite'}}>
-                        ✈️ Depart
-                    </button>
-                </div>
+            {right_tab == 'content' and level == 'world' and step == 2 and <div style={{padding: '12px', borderTop: '1px solid rgba(200,180,140,0.15)'}}>
+                <div style={{fontSize: '11px', color: '#c9a96e', marginBottom: '6px'}}>② Choose transport →</div>
+                <button onClick={do_depart}
+                    style={{width: '100%', padding: '12px', borderRadius: '10px', border: 'none', cursor: 'pointer', fontSize: '15px', fontWeight: 700, background: 'linear-gradient(135deg,#c9a96e,#a08040)', color: '#1a1a2e', animation: 'twPulse 1.2s infinite'}}>
+                    ✈️ Depart
+                </button>
             </div>}
 
             {right_tab == 'content' and level == 'city' and options and <div style={{flex: 1, overflowY: 'auto', padding: '10px'}}>
@@ -388,7 +392,7 @@ def:pub app -> JsxElement {
                 style={{padding: '8px 12px', fontSize: '12px', color: '#c9a96e', cursor: 'pointer', borderBottom: '1px solid rgba(200,180,140,0.1)'}}>
                 💬 Chat - LLM Thinking {('▾') if chat_open else ('▸')}
             </div>
-            {chat_open and <div style={{maxHeight: '260px', overflowY: 'auto', padding: '8px'}}>
+            {chat_open and <div style={{maxHeight: '400px', overflowY: 'auto', padding: '8px'}}>
                 {render_messages()}
             </div>}
             <div style={{display: 'flex', padding: '8px', gap: '6px'}}>
@@ -409,7 +413,7 @@ def:pub app -> JsxElement {
                     <button onClick={close_graph_full}
                         style={{padding:'8px 16px',borderRadius:'10px',border:'1px solid #c9a96e',background:'transparent',color:'#c9a96e',cursor:'pointer'}}>✕ Close</button>
                 </div>
-                <div style={{flex:1,padding:'16px 24px 24px',overflow:'auto'}}>
+                <div style={{flex:1,padding:'16px 24px 24px',minHeight:0}}>
                     <GraphView graph={graph} highlights={highlights} fullscreen={True} />
                 </div>
                 <div style={{padding:'0 24px 16px',fontSize:'12px',color:'#888'}}>

@@ -6,4 +6,6 @@ cl {
     def:pub app -> JsxElement {
         return <ClientApp/>;
     }
+
+    # /readme is served by server walker
 }

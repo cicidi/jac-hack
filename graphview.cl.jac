@@ -294,7 +294,7 @@ def:pub GraphView(graph: any, highlights: any, fullscreen: bool = False) -> JsxE
                 }
             }
         }
-    }, [graph, highlights]);
+    }, [graph, highlights, fullscreen]);
 
     return <canvas
         ref={canvasRef}

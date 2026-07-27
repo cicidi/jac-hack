@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Why Jac for TimeWeaver</title>
+<style>
+:root {
+  --bg:#FAFAF7; --surface:#FFF; --text:#1A1A1A; --text-muted:#4A4A45; --text-subtle:#6B6B66;
+  --accent:#D97757; --accent-soft:#FBEEE6; --accent-border:#F0D5C4;
+  --border:#E5E4DC; --code-bg:#F5F2EC;
+  --py:#2b5b84; --py-blue:#3776ab; --py-yellow:#ffd343;
+  --jac-bg:#0d1117; --jac-accent:#ff9500; --jac-gold:#ffc107; --jac-border:rgba(255,255,255,0.08); --jac-text:#e6edf3; --jac-muted:#8b949e;
+  --success:#047857; --success-soft:#ECFDF5;
+  --font-sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;
+  --font-mono:'SF Mono','JetBrains Mono',Menlo,Consolas,monospace;
+  --radius:12px; --radius-sm:8px;
+}
+[data-theme="dark"] {
+  --bg:#1A1714; --surface:#221E1A; --text:#F5F0E8; --text-muted:#C8C0B6; --text-subtle:#9A938A;
+  --accent:#E89572; --accent-soft:#3A2A22; --accent-border:#5A3D2E;
+  --border:#2E2924; --code-bg:#1E1B17;
+  --py:#FFD43B; --py-soft:#292114; --py-border:#503C1A;
+  --jac:#A78BFA; --jac-soft:#1E1830; --jac-border:#3A2E5C;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;font-size:16px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 24px;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.topbar .brand{font-family:var(--font-mono);font-size:13px;color:var(--accent);font-weight:600}
+.actions button{font-family:var(--font-mono);font-size:12px;padding:6px 14px;border:1px solid var(--border);background:var(--surface);color:var(--text-muted);border-radius:20px;cursor:pointer}
+.actions button:hover{color:var(--accent);border-color:var(--accent)}
+.wrap{display:grid;grid-template-columns:180px 1fr;max-width:100%;margin:0 auto;min-height:calc(100vh - 53px)}
+.toc{position:sticky;top:53px;height:calc(100vh - 53px);overflow-y:auto;padding:24px 16px;border-right:1px solid var(--border);font-size:13px}
+@media(min-width:1600px){.wrap{max-width:1500px}}
+.toc h4{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-subtle);margin-bottom:12px}
+.toc a{display:block;padding:3px 0;color:var(--text-muted);text-decoration:none;border-left:2px solid transparent;padding-left:10px;transition:all 0.15s;font-size:12.5px}
+.toc a:hover,.toc a.active{color:var(--accent);border-left-color:var(--accent)}
+.toc a.sub{padding-left:20px;font-size:12px}
+.content{padding:40px 40px 80px}
+.doc-header{margin-bottom:36px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.eyebrow{font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+.doc-header h1{font-size:2rem;font-weight:700;margin:8px 0 6px}
+.subtitle{font-size:1rem;color:var(--text-muted)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:32px 0}
+.metric{text-align:center;padding:24px 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)}
+.metric .val{font-family:var(--font-mono);font-size:2.4rem;font-weight:700;color:var(--accent)}
+.metric .lbl{font-size:.85rem;color:var(--text-muted);margin-top:4px}
+.dim{margin:48px 0}
+.dim h2{font-size:1.3rem;font-weight:600;margin-bottom:20px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.dim h2 .num{color:var(--accent);margin-right:8px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin:20px 0}
+.compare-col{padding:20px 24px;min-width:0}
+.py{background:#2b5b84;border-right:1px solid rgba(255,255,255,0.1)}
+.jac{background:var(--jac-bg);border-right:none}
+.compare-col h3{font-size:.85rem;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.06em;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.py h3{color:#ffd343} .jac h3{color:var(--jac-gold)}
+.compare-col .tag{font-size:10px;padding:2px 8px;border-radius:999px;font-weight:600;color:#fff}
+.jac .tag{background:var(--jac-accent);color:#fff}
+.compare-col pre{padding:14px 16px;overflow-x:auto;font-size:12.5px;line-height:1.5;margin:10px 0;border-radius:var(--radius-sm);background:transparent;border:1px solid rgba(255,255,255,0.08)}
+.compare-col pre code{font-family:var(--font-mono);background:transparent}
+.compare-col p{font-size:14px;margin:8px 0}
+.py p{color:rgba(255,255,255,0.8)}
+.jac p{color:var(--jac-muted)}
+.py pre{background:transparent;border-color:rgba(255,255,255,0.1)}
+.py pre code{color:rgba(255,255,255,0.9);background:transparent}
+.jac pre{background:transparent;border-color:rgba(255,255,255,0.08)}
+.jac pre code{color:var(--jac-text);background:transparent}
+.jac .winner{background:rgba(255,149,0,0.06);border-color:rgba(255,149,0,0.2);color:var(--jac-accent)}
+.jac strong{color:var(--jac-text)}
+.jac h4{color:var(--jac-text)}
+.jac code{background:rgba(255,149,0,0.12);color:var(--jac-accent)}
+.py .winner{background:rgba(255,211,67,0.10);border-color:rgba(255,211,67,0.25);color:#ffd343}
+.py strong{color:#fff}
+.py .tag{background:#ffd343;color:#2b5b84}
+.py code{background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.9)}
+.winner{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--success-soft);border:1px solid var(--success);border-radius:var(--radius-sm);margin:12px 0;font-size:13px}
+.diagram{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:20px 0;overflow-x:auto}
+.diagram-caption{margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);font-size:13px;color:var(--text-subtle);text-align:center}
+.mermaid{text-align:center} .mermaid svg{max-width:100%;height:auto}
+.highlight{background:linear-gradient(135deg,var(--accent-soft),var(--surface));border-left:4px solid var(--accent);padding:16px 20px;border-radius:0 var(--radius) var(--radius) 0;margin:20px 0}
+.highlight-label{display:inline-block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:4px}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--text-subtle);font-family:var(--font-mono)}
+footer a{color:var(--accent);text-decoration:none;margin-left:16px}
+code{font-family:var(--font-mono);background:var(--code-bg);padding:1px 5px;border-radius:3px;font-size:.88em}
+@media(max-width:768px){.compare{grid-template-columns:1fr}.metrics{grid-template-columns:1fr}.content{padding:20px 16px 48px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span class="brand">Why Jac — TimeWeaver</span>
+  <div class="actions"><button onclick="toggleTheme()" id="theme-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></button></div>
+</header>
+<div class="wrap">
+<aside class="toc">
+  <h4>Contents</h4>
+  <a href="#d1">1. Data Model</a>
+  <a href="#d2" class="sub">Entity Diversity</a>
+  <a href="#d3">2. Read &amp; Update</a>
+  <a href="#d4">3. LLM Recommendations</a>
+  <a href="#d5">Bottom Line</a>
+</aside>
+<main class="content">
+<header class="doc-header">
+  <span class="eyebrow">Technology Comparison · July 2026</span>
+  <h1>Why Jac for TimeWeaver</h1>
+  <p class="subtitle">4-hour hackathon. Travel graph + AI agent + 3D board. Python/LangGraph vs Jac — side by side.</p>
+</header>
+<div class="dim">
+<h2 id="d1"><span class="num">1</span> Data Model &amp; Persistence</h2>
+<div class="compare">
+  <div class="compare-col py">
+    <h3><span class="tag">Python</span> Database Schema + ORM</h3>
+    <pre><code>-- 001_init.sql — DDL, ~60 lines
+CREATE TABLE entries (
+    id UUID PK, user_id UUID FK,
+    kind VARCHAR(32), name VARCHAR(255),
+    properties JSONB DEFAULT '{}'
+);
+CREATE TABLE edges (
+    id UUID PK, from_id UUID FK,
+    to_id UUID FK, edge_type VARCHAR(32),
+    properties JSONB DEFAULT '{}'
+);
+CREATE TABLE steps (
+    id UUID PK, kind VARCHAR(32),
+    status VARCHAR(32), price DECIMAL
+);
+-- 4 tables + 6 indexes + Alembic migrations</code></pre>
+    <pre><code># models.py — SQLAlchemy ORM, ~80 lines
+class User(Base):
+    __tablename__ = "users"
+    id = Column(UUID, primary_key=True)
+class Entry(Base):
+    __tablename__ = "entries"
+    kind = Column(String(32))
+    name = Column(String(255))
+    properties = Column(JSONB)
+class Edge(Base):
+    __tablename__ = "edges"
+    from_id = Column(UUID, ForeignKey("entries.id"))
+    to_id = Column(UUID, ForeignKey("entries.id"))
+    edge_type = Column(String(32))
+class Step(Base):
+    __tablename__ = "steps"
+    kind = Column(String(32))
+    status = Column(String(32))
+    price = Column(Numeric(10,2))
+# Plus: session factory, connection pool, env.py</code></pre>
+    <div class="winner">❌ 生产环境改 DB schema 极其痛苦：新 entity = 新表 + 新 ORM class + 新 migration + 停服升级。10 种 entity = 10 张表，加一个字段全链路改。</div>
+  </div>
+  <div class="compare-col jac">
+    <h3><span class="tag">Jac</span> Entry + Edge = Graph</h3>
+    <pre><code>// 1 种 Node — 个体性在属性里
+node Entry {
+    kind: str,   // person|city|attraction|restaurant
+    name: str,   // |memory|plan|event|tip|chat
+    // 自由加属性，无需 migration
+}
+node Step {
+    kind: str,    // flight|hotel|rental|visit|meet
+    status: str,  // proposed→chosen→needs_review
+    price: float,
+}
+// 9 种边 — 陈述事实
+edge LocatedAt; edge HappeningAt; edge Within;
+edge Route; edge Knows; edge Next;
+edge HasStep; edge Reference; edge ChatHistory;
+// 持久化: 0 行。挂 root 下自动存储。
+// 用户隔离: 天然 per-user。</code></pre>
+    <div class="winner">✅ 零 DB 代码。加 entity = 一行 kind。加属性 = 直接赋值。永不需要 migration。</div>
+  </div>
+</div>
+
+<div class="compare" style="margin-top:16px">
+  <div class="compare-col py">
+    <h3><span class="tag">Python</span> 属性编译期固定</h3>
+    <pre><code>-- 每种 entity 一张表，字段写死
+-- LLM 想给 restaurant 加 "photo_policy"?
+--   → ALTER TABLE + migration
+CREATE TABLE cities (landmark VARCHAR, board_x INT);
+CREATE TABLE restaurants (cuisine VARCHAR, price DECIMAL);
+CREATE TABLE events (date VARCHAR, theme VARCHAR);
+CREATE TABLE persons (relationship VARCHAR, knows_food BOOL);
+-- 5 types = 5 tables. 10 types = 10 tables.
+-- 新属性 → ALTER TABLE + migration.
+-- JSONB catch-all = 放弃类型安全和索引性能。</code></pre>
+    <div class="winner">❌ Schema 写死。改字段 = ALTER TABLE + 改 ORM + 改 validation + 改 serializer + 改前端 type。LLM 发现的信息无处存。大量 boilerplate 在 data mapping 和 backend→frontend 转换上。</div>
+  </div>
+  <div class="compare-col jac">
+    <h3><span class="tag">Jac</span> 属性运行时 LLM 组装</h3>
+    <pre><code>// 10 种 entity。1 种 Node。属性 LLM 现场决定。
+city = Entry(kind="city", name="旧金山");
+city.landmark = "GoldenGate"; city.match_score = 94;
+rest = Entry(kind="restaurant", name="Omakase");
+rest.cuisine = "江户前"; rest.price = 800;
+event = Entry(kind="event", name="SF Hackathon");
+event.date = "8/12-14"; event.capacity = 200;
+friend = Entry(kind="person", name="陈一鸣");
+friend.knows_food = true;
+// city 没有 cuisine。restaurant 没有 landmark。
+// event 没有 price。person 没有 board_pos。
+// 每个个体只有自己的属性。LLM 现场组装。</code></pre>
+    <div class="winner">✅ LLM 运行时组属性 → 直接写 graph。无 schema = 无 validation 层 = 无 mapping 层 = 无 backend→frontend boilerplate。数据从 LLM 到 UI 直通。</div>
+  </div>
+</div>
+</div>
+
+<div class="dim">
+<h2 id="d3"><span class="num">2</span> Read &amp; Update — Graph Traversal</h2>
+<div class="compare">
+  <div class="compare-col py">
+    <h3><span class="tag">Python</span> SQL + FastAPI + Serializers</h3>
+    <p><strong>读 — SQL JOIN 遍历图</strong></p>
+    <pre><code>-- 找"旧金山有哪些朋友": 3 表 JOIN
+SELECT f.id, f.name FROM entries me
+JOIN edges e1 ON e1.from_id = me.id AND e1.edge_type='Knows'
+JOIN entries f ON f.id = e1.to_id
+JOIN edges e2 ON e2.from_id = f.id AND e2.edge_type='LocatedAt'
+JOIN entries city ON city.id = e2.to_id AND city.name='旧金山'
+WHERE me.name = '李薇';
+-- 每换一个问题重写 SQL</code></pre>
+    <p><strong>App — FastAPI endpoints</strong></p>
+    <pre><code>@app.get("/api/cities/{id}/sidebar")
+def city_sidebar(id, db=Depends(get_db)):
+    return CitySidebarResponse(
+        flights=get_flights(id,db),
+        friends=get_friends_in_city(id,db))
+@app.post("/api/plans/{id}/steps")
+def add_step(id, body:StepCreate, db=Depends(get_db)):
+    step = Step(kind=body.kind, status="chosen")
+    db.add(step); db.commit()</code></pre>
+    <p><strong>Data → UI mapping</strong></p>
+    <pre><code>class CitySidebarResponse(BaseModel):
+    flights: list[OptionCard]
+    friends: list[FriendCard]
+def map_flight(row) -> OptionCard:
+    return OptionCard(name=row.properties["airline"], ...)
+// 6 个 map 函数。字段改名 → 前后端一起改。</code></pre>
+    <div class="winner">❌ 加一个 API endpoint = 写 SQL + 写 ORM query + 写 FastAPI route + 写 Pydantic schema + 写 TypeScript type。5 个文件。API 维护成本随 entity 数量爆炸。</div>
+  </div>
+  <div class="compare-col jac">
+    <h3><span class="tag">Jac</span> Walker 沿边行走</h3>
+    <p><strong>读 — 沿边遍历发现交集</strong></p>
+    <pre><code>walker graph_weaver(city) {
+    routes = city --> Route;          // 交通
+    attractions = city --> Within;    // 景点
+    for p in user --> Knows {         // 朋友
+        if (p --> LocatedAt) == city { friends.append(p); }
+    }
+    events = city &lt;-- HappeningAt;    // 活动
+    sidebar = parallel by llm([...]); // 并行推荐
+}</code></pre>
+    <p><strong>写 — 一行翻转，沿链传播</strong></p>
+    <pre><code>// Plan → Memory: 一行
+plan.kind = "memory";
+// +1 day: 沿 Next 边链传播
+current = plan --> Next;
+while current {
+    current.arrive = shift_date(current.arrive, +1);
+    for step in current --> HasStep {
+        if step.is_stale() { step.status = "needs_review"; }
+    }
+    current = current --> Next;
+}</code></pre>
+    <div class="winner">✅ Walker 沿边遍历。数据访问 = 走一条边。不加 API、不写 SQL、不定义 route。</div>
+  </div>
+</div>
+</div>
+
+<div class="dim">
+<h2 id="d4"><span class="num">3</span> LLM Recommendations</h2>
+<figure class="diagram">
+  <pre class="mermaid">flowchart TD
+    INTENT((🧠 Walter: I choose SF))
+
+    INTENT --> Q1["① 怎么去?"]
+    Q1 --> R1[/沿 Route 边<br/>上海→SF: PLANE only/]
+    R1 --> FL["✈️ 生成3个航班"]
+
+    INTENT --> Q2["② SF 有什么?"]
+    Q2 --> R2[/沿 Within 边<br/>金门大桥 恶魔岛/]
+
+    INTENT --> Q3["③ 谁在 SF?"]
+    Q3 --> R3[/沿 Knows+LocatedAt<br/>陈一鸣在SF/]
+    R3 --> FR["👤 周末有空 → 建议见面"]
+
+    INTENT --> Q4["④ SF 有活动吗?"]
+    Q4 --> R4[/沿 HappeningAt<br/>Hackathon 8/12-14/]
+    R4 --> R4a[/沿 Reference<br/>Walter 东京记忆: hackathon/]
+    R4a --> HK["💻 时间重叠 + 兴趣匹配!"]
+
+    INTENT --> Q5["⑤ 网上有什么?"]
+    Q5 --> R5[/🔍 Walker 搜索<br/>小红书 SF 关键词/]
+    R5 --> LV((👤 李薇))
+    LV --> LVD[📖 SF 日记<br/>咖啡 寿司 步行]
+    LVD --> R5a[/沿 Reference<br/>Walter 偏好: 咖啡+步行+寿司/]
+    R5a --> MATCH["🎯 82% 匹配!"]
+
+    FL --> LLM((🧠 by llm<br/>汇总所有边的发现))
+    R2 --> LLM
+    FR --> LLM
+    HK --> LLM
+    MATCH --> LLM
+    LLM --> REC[/📋 推荐<br/>航班 酒店 餐厅<br/>Hackathon 陈一鸣<br/>李薇的SF攻略/]</pre>
+  <figcaption class="diagram-caption">LLM 不预设搜索清单。从 Walter 的意图出发，沿 5 条路径并行探索：①Route 边→怎么去 ②Within 边→有什么 ③Knows+LocatedAt→谁在 ④HappeningAt+Reference→活动+兴趣匹配 ⑤Walker 搜索小红书→发现陌生人李薇→交叉匹配 Walter 偏好。每条边的发现引出下一个问题，不是硬编码的 checklist。</figcaption>
+</figure>
+
+<div class="compare">
+  <div class="compare-col py">
+    <h3><span class="tag">Python</span> LangGraph + 6 层 Schema</h3>
+    <pre><code># 每个 tool = 一次 SQL query
+@tool
+def search_flights(origin, dest, date) -> str:
+    return json.dumps([r.properties for r in results])
+@tool
+def find_friends_in_city(city, user_id) -> str:
+    ... # 3-table JOIN
+
+agent = create_react_agent(
+    model=ChatDeepSeek(),
+    tools=[search_flights, search_hotels,
+           find_friends, find_events],
+    checkpointer=MemorySaver())
+result = agent.invoke({"messages": [...]})
+# dict → manual parse → 6 层 schema 同步</code></pre>
+    <p><strong>入也要 schema，出也要 schema</strong></p>
+    <pre><code>// 入: 爬到 hackathon → 先确认 events 表有列
+// 中间: DDL→ORM→Tool→Agent→Pydantic→TypeScript
+//   6 层。每层类型定义。
+// 出: LLM 发现 capacity → ALTER TABLE
+//   + 改 ORM + Pydantic + TypeScript → 6 处</code></pre>
+    <div class="winner">❌ 6 层 schema 同步维护。大量代码不做业务——做 validation、做 mapping、做 backend→frontend 转换。LLM 发现新字段 = 改 6 层。LLM typo = runtime crash。</div>
+  </div>
+  <div class="compare-col jac">
+    <h3><span class="tag">Jac</span> by llm — 编译期类型安全</h3>
+    <pre><code>// LLM 返回类型由编译器强制
+obj CitySidebar {
+    flights: list&lt;FlightOption&gt;,
+    hotels: list&lt;HotelOption&gt;,
+    events: list&lt;EventCard&gt;,
+    friends: list&lt;FriendCard&gt;,
+}
+result: CitySidebar = by llm(tools=[...]);
+// 类型不匹配 → jac check 报错，编译期拦截</code></pre>
+    <p><strong>入: LLM 爬虫抓 → 现场组属性 → 写 graph</strong></p>
+    <pre><code>// 小红书爬到 SF Hackathon
+event = Entry(kind="event", name="SF Hackathon");
+event.date = "8/12-14"; event.capacity = 200;
+// capacity 是 LLM 现场决定的。无需 schema。</code></pre>
+    <p><strong>出: LLM 沿边遍历 → 现场组 render schema</strong></p>
+    <pre><code>// LLM 沿 HappeningAt+Knows+Route 边走一圈
+// → 现场拼 SidebarData → 渲染
+// → 下次去 LA，hackathon 没了，events = []
+// Schema 跟着数据走，不是提前写死的。</code></pre>
+    <div class="winner">✅ 无 validation 层、无 mapping 层、无 backend→frontend 转换层。LLM 爬 graph → 现场组 render obj → 编译器保证类型安全 → 直通 UI。</div>
+  </div>
+</div>
+</div>
+
+<div class="metrics">
+  <div class="metric"><div class="val">0</div><div class="lbl">Lines of DB infra</div></div>
+  <div class="metric"><div class="val">1</div><div class="lbl">Node type for entire domain</div></div>
+  <div class="metric"><div class="val">4</div><div class="lbl">Core walkers</div></div>
+</div>
+
+<div id="d5" class="highlight">
+  <span class="highlight-label">Bottom line</span>
+  <p>Jac wins in the layer between the LLM and the UI — where data needs to be structured, related, persisted, and traversed. <strong>For TimeWeaver, that layer IS the product.</strong></p>
+  <p style="margin-top:6px">4-hour hackathon: Python spends 2 hours on DB+ORM+migrations. Jac spends 0. Those 2 hours go into demo features instead.</p>
+</div>
+
+<footer style="display:flex;gap:20px;align-items:center">
+  <span>why-jac · docs/prd/</span>
+  <span style="margin-left:auto;display:flex;gap:12px">
+    <a href="why-jac-brief.html">Brief</a>
+    <a href="timeweaver-ui-3d-mockup.html">App</a>
+  </span>
+</footer>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.8.0/dist/mermaid.min.js"></script>
+<script>
+mermaid.initialize({startOnLoad:true,theme:'default',securityLevel:'loose'});
+function toggleTheme(){
+  var h=document.documentElement, d=h.dataset.theme==='dark';
+  h.dataset.theme=d?'light':'dark';
+  document.getElementById('theme-btn').innerHTML=d
+    ?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+    :'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>';
+  mermaid.initialize({startOnLoad:true,theme:d?'dark':'default'});
+  localStorage.setItem('spec-demo-theme',d?'light':'dark');
+}
+(function(){if(localStorage.getItem('spec-demo-theme')==='dark'){toggleTheme();}})();
+</script>
+</body>
+</html>
