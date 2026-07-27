@@ -1,0 +1,3 @@
+[      45ms] [LOG] on_board_ready called @ http://localhost:8098/static/client.js?hash=89b550e3d5eea7fcf972283c65b3e594c5062c98f58e99f2c30192c0924038a5:3784
+[      45ms] [LOG] maybe_build ctrl=false board=false built=false @ http://localhost:8098/static/client.js?hash=89b550e3d5eea7fcf972283c65b3e594c5062c98f58e99f2c30192c0924038a5:3784
+[      72ms] [LOG] maybe_build ctrl=false board=false built=false @ http://localhost:8098/static/client.js?hash=89b550e3d5eea7fcf972283c65b3e594c5062c98f58e99f2c30192c0924038a5:3784

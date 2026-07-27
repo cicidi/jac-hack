@@ -1,0 +1,158 @@
+- generic [active] [ref=f11e1]:
+  - generic:
+    - generic:
+      - generic: TimeWeaver
+      - generic:
+        - generic [ref=f11e35] [cursor=pointer]: ← Back to World
+        - generic: 🏙️ San Francisco
+    - generic [ref=f11e4]:
+      - generic [ref=f11e5] [cursor=pointer]: "🧠 Tokyo: walkable ★★★"
+      - generic [ref=f11e6] [cursor=pointer]: "🍣 Tokyo: incredible sushi"
+    - generic [ref=f11e7]:
+      - heading "THINGS TO DO" [level=3] [ref=f11e36]
+      - generic [ref=f11e37] [cursor=pointer]:
+        - generic [ref=f11e38]: 🌉 Golden Gate Bridge
+        - generic [ref=f11e39]: Walk or bike across the 1.7-mile suspension bridge
+        - generic [ref=f11e40]:
+          - generic [ref=f11e41]: iconic
+          - generic [ref=f11e42]: photo
+        - generic [ref=f11e43]: Free
+      - generic [ref=f11e44] [cursor=pointer]:
+        - generic [ref=f11e45]: 🏛️ Alcatraz Island
+        - generic [ref=f11e46]: Former federal prison, ferry ride included
+        - generic [ref=f11e47]:
+          - generic [ref=f11e48]: history
+          - generic [ref=f11e49]: tour
+        - generic [ref=f11e50]: $41
+      - generic [ref=f11e51] [cursor=pointer]:
+        - generic [ref=f11e52]: 🍜 Ferry Building
+        - generic [ref=f11e53]: Artisan food market + bay views
+        - generic [ref=f11e54]:
+          - generic [ref=f11e55]: market
+          - generic [ref=f11e56]: local
+        - generic [ref=f11e57]: Free entry
+      - generic [ref=f11e58] [cursor=pointer]:
+        - generic [ref=f11e59]: 🏛️ Cable Car Museum
+        - generic [ref=f11e60]: See the 1873 cable system still in operation
+        - generic [ref=f11e61]:
+          - generic [ref=f11e62]: history
+          - generic [ref=f11e63]: transit
+        - generic [ref=f11e64]: Free
+      - generic [ref=f11e65] [cursor=pointer]:
+        - generic [ref=f11e66]: 🍜 Mission District
+        - generic [ref=f11e67]: Street art + legendary taquerias
+        - generic [ref=f11e68]:
+          - generic [ref=f11e69]: mural
+          - generic [ref=f11e70]: burrito
+        - generic [ref=f11e71]: Free
+      - generic [ref=f11e72] [cursor=pointer]:
+        - generic [ref=f11e73]: 🏔️ Twin Peaks
+        - generic [ref=f11e74]: 360° city view from 922ft
+        - generic [ref=f11e75]:
+          - generic [ref=f11e76]: hike
+          - generic [ref=f11e77]: panorama
+        - generic [ref=f11e78]: Free
+      - generic [ref=f11e79] [cursor=pointer]:
+        - generic [ref=f11e80]: 🎡 Fisherman's Wharf
+        - generic [ref=f11e81]: Sea lions, clam chowder, souvenir shops
+        - generic [ref=f11e82]:
+          - generic [ref=f11e83]: seafood
+          - generic [ref=f11e84]: tourist
+        - generic [ref=f11e85]: Free
+      - generic [ref=f11e86] [cursor=pointer]:
+        - generic [ref=f11e87]: 🍣 Omakase (Japantown)
+        - generic [ref=f11e88]: Because you loved sushi in Tokyo — this spot has 4.8★ and a similar traditional omakase experience
+        - generic [ref=f11e89]:
+          - generic [ref=f11e90]: AI pick
+          - generic [ref=f11e91]: $$$
+        - generic [ref=f11e92]: "🔗 cited: \"Tokyo: incredible sushi\""
+      - generic [ref=f11e93] [cursor=pointer]:
+        - generic [ref=f11e94]: 🧑‍💻 Alex Chen
+        - generic [ref=f11e95]: College roommate · Mission District
+        - generic [ref=f11e96]:
+          - generic [ref=f11e97]: 🟢 available
+          - generic [ref=f11e98]: friend
+        - generic [ref=f11e99]: "\"I know the best dim sum in the Richmond — let me show you!\""
+      - generic [ref=f11e100] [cursor=pointer]:
+        - generic [ref=f11e101]: 👩‍💼 Priya Mehta
+        - generic [ref=f11e102]: Ex-colleague @ Stripe · SoMa
+        - generic [ref=f11e103]:
+          - generic [ref=f11e104]: 🟢 available
+          - generic [ref=f11e105]: friend
+        - generic [ref=f11e106]: "\"Free this weekend! Let's do a hike + food crawl\""
+    - generic:
+      - button "✈️ Plane":
+        - generic: ✈️
+        - generic: Plane
+      - button "🚗 Car":
+        - generic: 🚗
+        - generic: Car
+      - button "🚄 Train":
+        - generic: 🚄
+        - generic: Train
+    - generic: 🧠 DeepSeek searched SF — found 7 spots + 2 friends
+    - generic [ref=f11e32]:
+      - 'textbox "Tell the AI a memory... (try: I have a friend in SF)" [ref=f11e33]'
+      - button "↑" [ref=f11e34] [cursor=pointer]
+    - generic:
+      - generic: 🏠 Shanghai (Home)
+      - generic: 📍 San Francisco — 7 attractions, 2 friends
+      - generic: 🖱️ Left=Rotate | Right=Pan | Scroll=Zoom | 1-5 Keys=Quick Travel
+  - generic:
+    - generic: UNITED STATES
+    - generic: EUROPE
+    - generic: New York
+    - generic: ★★☆
+    - generic: San Francisco
+    - generic: ★★★
+    - generic: Los Angeles
+    - generic: ★☆☆
+    - generic: Paris
+    - generic: ★★★
+    - generic: Rome
+    - generic: ★★☆
+    - generic: 🏠 Shanghai
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: 🚗
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: 🚗
+    - generic: 🌉
+    - generic: Golden Gate Bridge
+    - generic: Free
+    - generic: 🏛️
+    - generic: Alcatraz Island
+    - generic: $41
+    - generic: 🍜
+    - generic: Ferry Building
+    - generic: Free entry
+    - generic: 🏛️
+    - generic: Cable Car Museum
+    - generic: Free
+    - generic: 🍜
+    - generic: Mission District
+    - generic: Free
+    - generic: 🏔️
+    - generic: Twin Peaks
+    - generic: Free
+    - generic: 🎡
+    - generic: Fisherman's Wharf
+    - generic: Free
+    - generic: 🍣
+    - generic: Omakase (Japantown)
+    - generic: $$$
+    - generic: 🧑‍💻
+    - generic: Alex Chen
+    - generic: Free
+    - generic: 👩‍💼
+    - generic: Priya Mehta
+    - generic: Free
+    - generic: San Francisco
+    - generic: ✨ ATTRACTIONS
+    - generic: 👋 FRIENDS

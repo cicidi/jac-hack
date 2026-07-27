@@ -1,0 +1,16 @@
+[      48ms] [ERROR] THREE.Object3D.add: object not an instance of THREE.Object3D. 1.5707963267948966 @ https://unpkg.com/three@0.160.0/build/three.module.js:7493
+[      49ms] [ERROR] THREE.Object3D.add: object not an instance of THREE.Object3D. Vector3 @ https://unpkg.com/three@0.160.0/build/three.module.js:7493
+[      49ms] [ERROR] THREE.Object3D.add: object not an instance of THREE.Object3D. 1.5707963267948966 @ https://unpkg.com/three@0.160.0/build/three.module.js:7493
+[      49ms] [ERROR] THREE.Object3D.add: object not an instance of THREE.Object3D. Vector3 @ https://unpkg.com/three@0.160.0/build/three.module.js:7493
+[      49ms] [ERROR] THREE.Object3D.add: object not an instance of THREE.Object3D. 0.08 @ https://unpkg.com/three@0.160.0/build/three.module.js:7493
+[      49ms] [ERROR] THREE.Object3D.add: object not an instance of THREE.Object3D. Vector3 @ https://unpkg.com/three@0.160.0/build/three.module.js:7493
+[      49ms] [ERROR] THREE.Object3D.add: object not an instance of THREE.Object3D. Vector3 @ https://unpkg.com/three@0.160.0/build/three.module.js:7493
+[      49ms] [ERROR] THREE.Object3D.add: object not an instance of THREE.Object3D. Vector3 @ https://unpkg.com/three@0.160.0/build/three.module.js:7493
+[      49ms] [ERROR] THREE.Object3D.add: object not an instance of THREE.Object3D. Vector3 @ https://unpkg.com/three@0.160.0/build/three.module.js:7493
+[      49ms] [ERROR] THREE.Object3D.add: object not an instance of THREE.Object3D. Vector3 @ https://unpkg.com/three@0.160.0/build/three.module.js:7493
+[      50ms] [ERROR] THREE.Object3D.add: object not an instance of THREE.Object3D. Vector3 @ https://unpkg.com/three@0.160.0/build/three.module.js:7493
+[      77ms] [LOG] ✅ TimeWeaver — recursive drill-down ready @ http://localhost:8098/timeweaver-ui-3d-mockup.html:1276
+[      77ms] [LOG] 🖱️ Click city card → enter city (LLM generates content) @ http://localhost:8098/timeweaver-ui-3d-mockup.html:1277
+[      77ms] [LOG] 🖱️ Double-click landmark → enter city @ http://localhost:8098/timeweaver-ui-3d-mockup.html:1278
+[      77ms] [LOG] 🔙 Back button → return to world @ http://localhost:8098/timeweaver-ui-3d-mockup.html:1279
+[      77ms] [LOG] 💬 Chat "I have a friend in SF" → memory capture @ http://localhost:8098/timeweaver-ui-3d-mockup.html:1280

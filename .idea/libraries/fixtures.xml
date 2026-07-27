@@ -1,0 +1,12 @@
+<component name="libraryTable">
+  <library name="fixtures">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/reference/slam/app/src/tests/fixtures/data.zip!/" />
+      <root url="jar://$PROJECT_DIR$/reference/slam/app/src/tests/fixtures/config.zip!/" />
+      <root url="jar://$PROJECT_DIR$/reference/slam/app/src/tests/fixtures/criteria_config.zip!/" />
+      <root url="jar://$PROJECT_DIR$/reference/slam/app/src/tests/fixtures/results.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

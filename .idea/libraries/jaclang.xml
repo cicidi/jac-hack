@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="jaclang">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/reference/jac_playground/public/jaclang.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

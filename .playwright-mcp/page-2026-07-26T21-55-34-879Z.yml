@@ -1,0 +1,67 @@
+- generic [active] [ref=f11e1]:
+  - generic:
+    - generic:
+      - generic: TimeWeaver
+      - generic: 🌍 WORLD BOARD
+    - generic [ref=f11e4]:
+      - generic [ref=f11e5] [cursor=pointer]: "🧠 Tokyo: walkable ★★★"
+      - generic [ref=f11e6] [cursor=pointer]: "🍣 Tokyo: incredible sushi"
+    - generic [ref=f11e7]:
+      - heading "DESTINATIONS" [level=3] [ref=f11e8]
+      - generic [ref=f11e9] [cursor=pointer]:
+        - generic [ref=f11e10]: "[1] 🗽 New York"
+        - generic [ref=f11e11]: ★★☆ walkable match
+      - generic [ref=f11e12] [cursor=pointer]:
+        - generic [ref=f11e13]: "[2] 🌉 San Francisco"
+        - generic [ref=f11e14]: ★★★ walkable match
+      - generic [ref=f11e15] [cursor=pointer]:
+        - generic [ref=f11e16]: "[3] 🌴 Los Angeles"
+        - generic [ref=f11e17]: ★☆☆ car-city
+      - generic [ref=f11e18] [cursor=pointer]:
+        - generic [ref=f11e19]: "[4] 🗼 Paris"
+        - generic [ref=f11e20]: ★★★ walkable match
+      - generic [ref=f11e21] [cursor=pointer]:
+        - generic [ref=f11e22]: "[5] 🏛 Rome"
+        - generic [ref=f11e23]: ★★☆ walkable match
+    - generic [ref=f11e24]:
+      - button "✈️ Plane" [ref=f11e25] [cursor=pointer]:
+        - generic [ref=f11e26]: ✈️
+        - generic [ref=f11e27]: Plane
+      - button "🚗 Car":
+        - generic: 🚗
+        - generic: Car
+      - button "🚄 Train" [ref=f11e28] [cursor=pointer]:
+        - generic [ref=f11e29]: 🚄
+        - generic [ref=f11e30]: Train
+    - generic [ref=f11e32]:
+      - 'textbox "Tell the AI a memory... (try: I have a friend in SF)" [ref=f11e33]'
+      - button "↑" [ref=f11e34] [cursor=pointer]
+    - generic:
+      - generic: 🏠 Shanghai (Home)
+      - generic: Click a city card, landmark, or press 1-5 to enter
+      - generic: 🖱️ Left=Rotate | Right=Pan | Scroll=Zoom | 1-5 Keys=Quick Travel
+  - generic:
+    - generic: UNITED STATES
+    - generic: EUROPE
+    - generic: New York
+    - generic: ★★☆
+    - generic: San Francisco
+    - generic: ★★★
+    - generic: Los Angeles
+    - generic: ★☆☆
+    - generic: Paris
+    - generic: ★★★
+    - generic: Rome
+    - generic: ★★☆
+    - generic: 🏠 Shanghai
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: 🚗
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: 🚗

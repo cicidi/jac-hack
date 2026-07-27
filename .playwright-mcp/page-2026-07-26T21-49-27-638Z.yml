@@ -1,0 +1,68 @@
+- generic [active] [ref=f8e1]:
+  - generic:
+    - generic:
+      - generic: TimeWeaver
+      - generic: 🌍 WORLD BOARD
+    - generic [ref=f8e4]:
+      - generic [ref=f8e5] [cursor=pointer]: "🧠 Tokyo: walkable ★★★"
+      - generic [ref=f8e6] [cursor=pointer]: "🍣 Tokyo: incredible sushi"
+    - generic [ref=f8e7]:
+      - heading "DESTINATIONS" [level=3] [ref=f8e8]
+      - generic [ref=f8e9] [cursor=pointer]:
+        - generic [ref=f8e10]: 🗽 New York
+        - generic [ref=f8e11]: ★★☆ walkable match
+      - generic [ref=f8e12] [cursor=pointer]:
+        - generic [ref=f8e13]: 🌉 San Francisco
+        - generic [ref=f8e14]: ★★★ walkable match
+      - generic [ref=f8e15] [cursor=pointer]:
+        - generic [ref=f8e16]: 🌴 Los Angeles
+        - generic [ref=f8e17]: ★☆☆ car-city
+      - generic [ref=f8e18] [cursor=pointer]:
+        - generic [ref=f8e19]: 🗼 Paris
+        - generic [ref=f8e20]: ★★★ walkable match
+      - generic [ref=f8e21] [cursor=pointer]:
+        - generic [ref=f8e22]: 🏛 Rome
+        - generic [ref=f8e23]: ★★☆ walkable match
+    - generic:
+      - button "✈️ Plane":
+        - generic: ✈️
+        - generic: Plane
+      - button "🚗 Car":
+        - generic: 🚗
+        - generic: Car
+      - button "🚄 Train":
+        - generic: 🚄
+        - generic: Train
+    - generic: ✈️ Flying to San Francisco...
+    - generic [ref=f8e32]:
+      - 'textbox "Tell the AI a memory... (try: I have a friend in SF)" [ref=f8e33]'
+      - button "↑" [ref=f8e34] [cursor=pointer]
+    - generic:
+      - generic: 🏠 Shanghai (Home)
+      - generic: ✈️ Flying to San Francisco...
+      - generic: 🟢 DeepSeek v4 Pro
+  - generic:
+    - generic: UNITED STATES
+    - generic: EUROPE
+    - generic: New York
+    - generic: ★★☆
+    - generic: San Francisco
+    - generic: ★★★
+    - generic: Los Angeles
+    - generic: ★☆☆
+    - generic: Paris
+    - generic: ★★★
+    - generic: Rome
+    - generic: ★★☆
+    - generic: 🏠 Shanghai
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: 🚗
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: 🚗

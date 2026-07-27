@@ -1,0 +1,93 @@
+- generic [ref=f20e1]:
+  - generic:
+    - generic:
+      - generic: TimeWeaver
+      - generic: 🌍 WORLD BOARD
+    - generic [ref=f20e4]:
+      - generic [ref=f20e5] [cursor=pointer]: "🧠 李薇: 步行城市 ★★★"
+      - generic [ref=f20e6] [cursor=pointer]: "🍣 李薇: omakase 执念"
+    - generic [ref=f20e7]:
+      - generic [ref=f20e8]:
+        - button "💬 Chat" [ref=f20e9] [cursor=pointer]
+        - button "📖 Diary" [active] [ref=f20e10] [cursor=pointer]
+      - generic [ref=f20e34]:
+        - generic [ref=f20e35]: 📖 李薇的小红书 · 旅行记忆
+        - generic [ref=f20e36]: 🧠 LLM pulled from 小红书 @VitaWei · 点击查看完整日记
+        - 'link "🗼 Tokyo, Japan Mar 2024 · 5 days 38,000步的一天是最快乐的记忆。8座寿司店，提前两个月预约。海胆入口即化。 #步行城市 #omakase #38k步" [ref=f20e37] [cursor=pointer]':
+          - /url: http://174.160.97.217:8098/diary-tokyo.html
+          - generic [ref=f20e38]:
+            - generic [ref=f20e39]:
+              - generic [ref=f20e40]: 🗼 Tokyo, Japan
+              - generic [ref=f20e41]: Mar 2024 · 5 days
+            - generic [ref=f20e42]: 38,000步的一天是最快乐的记忆。8座寿司店，提前两个月预约。海胆入口即化。
+            - generic [ref=f20e43]:
+              - generic [ref=f20e44]: "#步行城市"
+              - generic [ref=f20e45]: "#omakase"
+              - generic [ref=f20e46]: "#38k步"
+        - 'link "🇰🇷 Seoul, Korea Oct 2024 · 4 days 弘大凌晨四点街头表演。梨泰院屋顶咖啡+南山塔挂锁。最后一天汗蒸房——旅行仪式。 #夜生活 #汗蒸房 #咖啡文化" [ref=f20e47] [cursor=pointer]':
+          - /url: http://174.160.97.217:8098/diary-seoul.html
+          - generic [ref=f20e48]:
+            - generic [ref=f20e49]:
+              - generic [ref=f20e50]: 🇰🇷 Seoul, Korea
+              - generic [ref=f20e51]: Oct 2024 · 4 days
+            - generic [ref=f20e52]: 弘大凌晨四点街头表演。梨泰院屋顶咖啡+南山塔挂锁。最后一天汗蒸房——旅行仪式。
+            - generic [ref=f20e53]:
+              - generic [ref=f20e54]: "#夜生活"
+              - generic [ref=f20e55]: "#汗蒸房"
+              - generic [ref=f20e56]: "#咖啡文化"
+        - 'link "🇸🇬 Singapore Jun 2025 · 3 days 一天走完三个文化区。$3 米其林海南鸡饭。Jewel瀑布——她是来拍建筑的。 #小贩美食 #多元文化 #3cultures1day" [ref=f20e57] [cursor=pointer]':
+          - /url: http://174.160.97.217:8098/diary-singapore.html
+          - generic [ref=f20e58]:
+            - generic [ref=f20e59]:
+              - generic [ref=f20e60]: 🇸🇬 Singapore
+              - generic [ref=f20e61]: Jun 2025 · 3 days
+            - generic [ref=f20e62]: 一天走完三个文化区。$3 米其林海南鸡饭。Jewel瀑布——她是来拍建筑的。
+            - generic [ref=f20e63]:
+              - generic [ref=f20e64]: "#小贩美食"
+              - generic [ref=f20e65]: "#多元文化"
+              - generic [ref=f20e66]: "#3cultures1day"
+    - generic [ref=f20e17]:
+      - heading "DESTINATIONS" [level=3] [ref=f20e18]
+      - generic [ref=f20e19] [cursor=pointer]:
+        - generic [ref=f20e20]: "[1] 🗽 New York"
+        - generic [ref=f20e21]: ★★☆ walkable
+      - generic [ref=f20e22] [cursor=pointer]:
+        - generic [ref=f20e23]: "[2] 🌉 San Francisco"
+        - generic [ref=f20e24]: ★★★ walkable
+      - generic [ref=f20e25] [cursor=pointer]:
+        - generic [ref=f20e26]: "[3] 🌴 Los Angeles"
+        - generic [ref=f20e27]: ★☆☆ car-city
+      - generic [ref=f20e28] [cursor=pointer]:
+        - generic [ref=f20e29]: "[4] 🗼 Paris"
+        - generic [ref=f20e30]: ★★★ walkable
+      - generic [ref=f20e31] [cursor=pointer]:
+        - generic [ref=f20e32]: "[5] 🏛 Rome"
+        - generic [ref=f20e33]: ★★☆ walkable
+    - generic:
+      - generic: 🏠 Shanghai (Home)
+      - generic: Click a city to plan your trip | Left=Rotate Right=Pan Scroll=Zoom | 1-5 Keys
+      - generic: 🟢 DeepSeek v4 Pro
+  - generic:
+    - generic: UNITED STATES
+    - generic: EUROPE
+    - generic: New York
+    - generic: ★★☆
+    - generic: San Francisco
+    - generic: ★★★
+    - generic: Los Angeles
+    - generic: ★☆☆
+    - generic: Paris
+    - generic: ★★★
+    - generic: Rome
+    - generic: ★★☆
+    - generic: 🏠 Shanghai
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: 🚗
+    - generic: ✈️
+    - generic: 🚗
+    - generic: 🚄

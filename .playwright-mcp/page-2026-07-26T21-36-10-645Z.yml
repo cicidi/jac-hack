@@ -1,0 +1,54 @@
+- generic [active] [ref=f3e1]:
+  - generic:
+    - generic:
+      - generic: TimeWeaver
+      - generic:
+        - generic: JOURNEY BOARD
+        - generic: ITINERARY
+        - generic: Under the hood
+    - generic [ref=f3e4]:
+      - generic [ref=f3e5] [cursor=pointer]: "🧠 Tokyo: walkable cities ★★★"
+      - generic [ref=f3e6] [cursor=pointer]: "🍣 Tokyo: incredible sushi"
+    - generic [ref=f3e7]:
+      - generic [ref=f3e8] [cursor=pointer]:
+        - generic [ref=f3e9]: 🗽 New York
+        - generic [ref=f3e10]:
+          - text: ★★☆
+          - generic [ref=f3e11]: walkable
+      - generic [ref=f3e12] [cursor=pointer]:
+        - generic [ref=f3e13]: 🌉 San Francisco
+        - generic [ref=f3e14]:
+          - text: ★★★
+          - generic [ref=f3e15]: walkable
+      - generic [ref=f3e16] [cursor=pointer]:
+        - generic [ref=f3e17]: 🌴 Los Angeles
+        - generic [ref=f3e18]:
+          - text: ★☆☆
+          - generic [ref=f3e19]: car-city
+      - generic [ref=f3e20] [cursor=pointer]:
+        - generic [ref=f3e21]: 🗼 Paris
+        - generic [ref=f3e22]:
+          - text: ★★★
+          - generic [ref=f3e23]: walkable
+      - generic [ref=f3e24] [cursor=pointer]:
+        - generic [ref=f3e25]: 🏛️ Rome
+        - generic [ref=f3e26]:
+          - text: ★★☆
+          - generic [ref=f3e27]: walkable
+    - button "🔍 The board IS the graph — traveling is walker traversal" [ref=f3e28] [cursor=pointer]
+    - generic [ref=f3e30]:
+      - 'textbox "Tell the AI a memory... (try: I had great ramen in LA)" [ref=f3e31]'
+      - button "↑" [ref=f3e32] [cursor=pointer]
+    - generic:
+      - generic: 🏠 Shanghai (Home)
+      - generic: ✈️ Select a city to travel
+      - generic: 🟢 DeepSeek v4 Pro
+  - generic:
+    - generic: UNITED STATES
+    - generic: EUROPE
+    - generic: New York
+    - generic: San Francisco
+    - generic: Los Angeles
+    - generic: Paris
+    - generic: Rome
+    - generic: 🏠 Shanghai

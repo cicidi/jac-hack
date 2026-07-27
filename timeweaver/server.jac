@@ -485,14 +485,14 @@ walker:pub chat_command {
                 reply="👋 Welcome back! Based on your travel memories, I recommend **San Francisco (94% match)**. Walkable, sushi rivals Tokyo, Hackathon Aug 12-14! Click the SF card or type i will go sf ->",
                 action="recommend", city="San Francisco"
             );
-        } elif "sf" in msg or "旧金山" in msg or "移到" in msg or "go sf" in msg or "go to sf" in msg or "will go" in msg {
+        } elif "sf" in msg or "go sf" in msg or "go to sf" in msg or "will go" in msg {
             thinking.append("✈️ Generating transport options (Route edge modes=[PLANE])");
             report ChatReplyView(thinking=thinking, reply="Ready for San Francisco. Choose transport ->",
                                  action="travel", city="San Francisco");
-        } elif "+1" in msg or "加一天" in msg {
+        } elif "+1" in msg {
             report ChatReplyView(thinking=thinking, reply="SF +1 day: downstream rescheduled, stale bookings marked NEEDS_REVIEW.",
                                  action="reschedule", city="San Francisco");
-        } elif "完成" in msg or "complete" in msg {
+        } elif "complete" in msg {
             report ChatReplyView(thinking=thinking, reply="Trip complete! Plan node flipped to Memory (one field, zero migration).",
                                  action="complete", city="");
         } else {

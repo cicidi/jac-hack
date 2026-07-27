@@ -1,0 +1,74 @@
+- generic [ref=f19e1]:
+  - generic:
+    - generic:
+      - generic: TimeWeaver
+      - generic: 🌍 WORLD BOARD
+    - generic [ref=f19e4]:
+      - generic [ref=f19e5] [cursor=pointer]: "🧠 Tokyo: walkable ★★★"
+      - generic [ref=f19e6] [cursor=pointer]: "🍣 Tokyo: incredible sushi"
+    - generic [ref=f19e7]:
+      - generic [ref=f19e8]:
+        - button "💬 Chat" [ref=f19e9] [cursor=pointer]
+        - button "📖 Diary" [active] [ref=f19e10] [cursor=pointer]
+      - generic [ref=f19e34]:
+        - generic [ref=f19e35]: 📖 Your Travel Diaries
+        - generic [ref=f19e36] [cursor=pointer]:
+          - generic [ref=f19e37]:
+            - generic [ref=f19e38]: 🗼 Tokyo · 2025
+            - generic [ref=f19e39]: 5 days
+          - generic [ref=f19e40]: 去年去了东京 — loved how walkable it was, and the sushi was incredible...
+        - generic [ref=f19e41] [cursor=pointer]:
+          - generic [ref=f19e42]:
+            - generic [ref=f19e43]: 🇰🇷 Seoul · 2024
+            - generic [ref=f19e44]: 4 days
+          - generic [ref=f19e45]: Spent a night at a jjimjilbang in Yongsan — best ₩15,000 I've ever spent...
+        - generic [ref=f19e46] [cursor=pointer]:
+          - generic [ref=f19e47]:
+            - generic [ref=f19e48]: 🇸🇬 Singapore · 2023
+            - generic [ref=f19e49]: 3 days
+          - generic [ref=f19e50]: Walked through 3 cultures in one day — Chinatown, Little India, Arab Street. $3 Michelin star...
+    - generic [ref=f19e17]:
+      - heading "DESTINATIONS" [level=3] [ref=f19e18]
+      - generic [ref=f19e19] [cursor=pointer]:
+        - generic [ref=f19e20]: "[1] 🗽 New York"
+        - generic [ref=f19e21]: ★★☆ walkable
+      - generic [ref=f19e22] [cursor=pointer]:
+        - generic [ref=f19e23]: "[2] 🌉 San Francisco"
+        - generic [ref=f19e24]: ★★★ walkable
+      - generic [ref=f19e25] [cursor=pointer]:
+        - generic [ref=f19e26]: "[3] 🌴 Los Angeles"
+        - generic [ref=f19e27]: ★☆☆ car-city
+      - generic [ref=f19e28] [cursor=pointer]:
+        - generic [ref=f19e29]: "[4] 🗼 Paris"
+        - generic [ref=f19e30]: ★★★ walkable
+      - generic [ref=f19e31] [cursor=pointer]:
+        - generic [ref=f19e32]: "[5] 🏛 Rome"
+        - generic [ref=f19e33]: ★★☆ walkable
+    - generic:
+      - generic: 🏠 Shanghai (Home)
+      - generic: Click a city to plan your trip | Left=Rotate Right=Pan Scroll=Zoom | 1-5 Keys
+      - generic: 🟢 DeepSeek v4 Pro
+  - generic:
+    - generic: UNITED STATES
+    - generic: EUROPE
+    - generic: New York
+    - generic: ★★☆
+    - generic: San Francisco
+    - generic: ★★★
+    - generic: Los Angeles
+    - generic: ★☆☆
+    - generic: Paris
+    - generic: ★★★
+    - generic: Rome
+    - generic: ★★☆
+    - generic: 🏠 Shanghai
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: 🚗
+    - generic: ✈️
+    - generic: 🚗
+    - generic: 🚄

@@ -1,0 +1,13 @@
+[      56ms] [WARNING] [.WebGL-0x3f94000f5e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels @ http://localhost:8098/timeweaver:0
+[      62ms] [WARNING] [.WebGL-0x3f94000f5e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels @ http://localhost:8098/timeweaver:0
+[      65ms] [ERROR] TypeError: Cannot read properties of undefined (reading 'home')
+    at Ae (http://localhost:8098/static/client.js?hash=c14d5e9b0f8b7fdf1aa63e5799202515652d9c00d0ba6579a29940919e4bc8c4:3785:27789)
+    at Array.map (<anonymous>)
+    at AN (http://localhost:8098/static/client.js?hash=c14d5e9b0f8b7fdf1aa63e5799202515652d9c00d0ba6579a29940919e4bc8c4:3785:32306)
+    at gd (http://localhost:8098/static/client.js?hash=c14d5e9b0f8b7fdf1aa63e5799202515652d9c00d0ba6579a29940919e4bc8c4:30:17511)
+    at Td (http://localhost:8098/static/client.js?hash=c14d5e9b0f8b7fdf1aa63e5799202515652d9c00d0ba6579a29940919e4bc8c4:32:3158)
+    at U_ (http://localhost:8098/static/client.js?hash=c14d5e9b0f8b7fdf1aa63e5799202515652d9c00d0ba6579a29940919e4bc8c4:32:45505)
+    at P_ (http://localhost:8098/static/client.js?hash=c14d5e9b0f8b7fdf1aa63e5799202515652d9c00d0ba6579a29940919e4bc8c4:32:40326)
+    at hA (http://localhost:8098/static/client.js?hash=c14d5e9b0f8b7fdf1aa63e5799202515652d9c00d0ba6579a29940919e4bc8c4:32:40254)
+    at bu (http://localhost:8098/static/client.js?hash=c14d5e9b0f8b7fdf1aa63e5799202515652d9c00d0ba6579a29940919e4bc8c4:32:40107)
+    at jd (http://localhost:8098/static/client.js?hash=c14d5e9b0f8b7fdf1aa63e5799202515652d9c00d0ba6579a29940919e4bc8c4:32:36394) @ http://localhost:8098/static/client.js?hash=c14d5e9b0f8b7fdf1aa63e5799202515652d9c00d0ba6579a29940919e4bc8c4:31

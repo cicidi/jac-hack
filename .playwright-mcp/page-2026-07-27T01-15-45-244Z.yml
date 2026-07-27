@@ -1,0 +1,157 @@
+- generic [ref=f9e3]:
+  - generic [ref=f9e4]:
+    - generic:
+      - generic: Golden Gate Bridge
+      - generic: 免费
+      - generic: Alcatraz Island
+      - generic: ¥300
+      - generic: Ferry Building
+      - generic: 免费
+      - generic: Omakase (Japantown)
+      - generic: ¥800/人
+      - generic: Ferry Building 海鲜
+      - generic: ¥200/人
+      - generic: Mission 屋顶酒吧
+      - generic: ¥150/人
+      - generic: 陈一鸣
+      - generic: Priya Mehta
+      - generic: 🏙️ San Francisco
+  - text: <!-- top bar -->
+  - generic [ref=f9e6]:
+    - generic [ref=f9e7]: TimeWeaver
+    - generic [ref=f9e8]:
+      - generic [ref=f9e9]: ✓ ① 选城市
+      - generic [ref=f9e10]: ✓ ② 选交通
+      - generic [ref=f9e11]: ✓ ③ 加行程
+      - generic [ref=f9e12]: ④ 出发
+      - button "🎥 视角" [ref=f9e13] [cursor=pointer]
+      - button "🔍 Under the Hood" [ref=f9e14] [cursor=pointer]
+      - button "← 世界棋盘" [ref=f9e44] [cursor=pointer]
+  - text: <!-- right panel -->
+  - generic [ref=f9e15]:
+    - generic [ref=f9e16]:
+      - button "🏙️ San Francisco" [ref=f9e45] [cursor=pointer]
+      - button "🕸️ Graph" [ref=f9e18] [cursor=pointer]
+    - generic [ref=f9e321]:
+      - generic [ref=f9e322]: SF 与你的东京记忆高度匹配 (94%)。步行友好,Ferry Building 像筑地市场,寿司不输东京。8月早晚需薄外套。
+      - generic [ref=f9e323]:
+        - generic [ref=f9e324]: ✈️ 机票
+        - generic [ref=f9e326]:
+          - generic [ref=f9e327]:
+            - generic [ref=f9e328]: 东航 MU589
+            - generic [ref=f9e329]: PVG→SFO 直飞 11h · 8/11 09:00 出发
+          - generic [ref=f9e330]:
+            - generic [ref=f9e331]: ¥4,200
+            - button "+ Add to Trip" [ref=f9e332] [cursor=pointer]
+        - generic [ref=f9e334]:
+          - generic [ref=f9e335]:
+            - generic [ref=f9e336]: 国航 CA985
+            - generic [ref=f9e337]: PVG→SFO 直飞 · 8/11 13:00 出发
+          - generic [ref=f9e338]:
+            - generic [ref=f9e339]: ¥3,600
+            - button "+ Add to Trip" [ref=f9e340] [cursor=pointer]
+        - generic [ref=f9e342]:
+          - generic [ref=f9e343]:
+            - generic [ref=f9e344]: 大韩 KE23
+            - generic [ref=f9e345]: 首尔转机 · 多花5小时
+            - generic [ref=f9e346]: 💜 你说过喜欢首尔机场?😏
+          - generic [ref=f9e347]:
+            - generic [ref=f9e348]: ¥3,100
+            - button "+ Add to Trip" [ref=f9e349] [cursor=pointer]
+      - generic [ref=f9e350]:
+        - generic [ref=f9e351]: 🏨 酒店
+        - generic [ref=f9e353]:
+          - generic [ref=f9e354]:
+            - generic [ref=f9e355]: The Marker (联合广场)
+            - generic [ref=f9e356]: 精品酒店 · 步行10分钟到 Ferry Building
+            - generic [ref=f9e357]: 💜 楼下3家咖啡馆 → 匹配首尔咖啡偏好
+          - generic [ref=f9e358]:
+            - generic [ref=f9e359]: ¥1,200/晚
+            - button "+ Add to Trip" [ref=f9e360] [cursor=pointer]
+        - generic [ref=f9e362]:
+          - generic [ref=f9e363]:
+            - generic [ref=f9e364]: Hotel Kabuki (日本城)
+            - generic [ref=f9e365]: 日式风格 · 近金门大桥
+            - generic [ref=f9e366]: 💜 匹配你的东京情结
+          - generic [ref=f9e367]:
+            - generic [ref=f9e368]: ¥950/晚
+            - button "+ Add to Trip" [ref=f9e369] [cursor=pointer]
+        - generic [ref=f9e371]:
+          - generic [ref=f9e372]:
+            - generic [ref=f9e373]: HI Fisherman's Wharf
+            - generic [ref=f9e374]: 青旅 · 省钱留给好吃的
+          - generic [ref=f9e375]:
+            - generic [ref=f9e376]: ¥350/晚
+            - button "+ Add to Trip" [ref=f9e377] [cursor=pointer]
+      - generic [ref=f9e378]:
+        - generic [ref=f9e379]: 🍽️ 餐厅
+        - generic [ref=f9e381]:
+          - generic [ref=f9e382]:
+            - generic [ref=f9e383]: Omakase (Japantown)
+            - generic [ref=f9e384]: 8座位 · 主厨40年
+            - generic [ref=f9e385]: "💜 李薇: 海胆比东京更甜"
+          - generic [ref=f9e386]:
+            - generic [ref=f9e387]: ¥800/人
+            - button "✓ Added" [ref=f9e388] [cursor=pointer]
+        - generic [ref=f9e390]:
+          - generic [ref=f9e391]:
+            - generic [ref=f9e392]: Ferry Building 海鲜
+            - generic [ref=f9e393]: 市场逛吃 · 湾景
+            - generic [ref=f9e394]: 💜 类似筑地市场体验
+          - generic [ref=f9e395]:
+            - generic [ref=f9e396]: ¥200/人
+            - button "+ Add to Trip" [ref=f9e397] [cursor=pointer]
+        - generic [ref=f9e399]:
+          - generic [ref=f9e400]:
+            - generic [ref=f9e401]: Mission 屋顶酒吧
+            - generic [ref=f9e402]: 日落景观位
+            - generic [ref=f9e403]: 💜 匹配首尔屋顶咖啡偏好 · 陈一鸣推荐
+          - generic [ref=f9e404]:
+            - generic [ref=f9e405]: ¥150/人
+            - button "+ Add to Trip" [ref=f9e406] [cursor=pointer]
+      - generic [ref=f9e407]:
+        - generic [ref=f9e408]: 🎯 景点
+        - generic [ref=f9e410]:
+          - generic [ref=f9e411]:
+            - generic [ref=f9e412]: Golden Gate Bridge
+            - generic [ref=f9e413]: 步行过桥 1.7mi · 日落最佳
+            - generic [ref=f9e414]: "💜 李薇: 雾里像悬空城市"
+          - generic [ref=f9e415]:
+            - generic [ref=f9e416]: 免费
+            - button "+ Add to Trip" [ref=f9e417] [cursor=pointer]
+        - generic [ref=f9e419]:
+          - generic [ref=f9e420]:
+            - generic [ref=f9e421]: Alcatraz Island
+            - generic [ref=f9e422]: 监狱 tour · 需提前2周订票
+          - generic [ref=f9e423]:
+            - generic [ref=f9e424]: ¥300
+            - button "+ Add to Trip" [ref=f9e425] [cursor=pointer]
+        - generic [ref=f9e427]:
+          - generic [ref=f9e428]:
+            - generic [ref=f9e429]: Ferry Building
+            - generic [ref=f9e430]: 周六农夫市场
+            - generic [ref=f9e431]: "💜 李薇: 周六必去"
+          - generic [ref=f9e432]:
+            - generic [ref=f9e433]: 免费
+            - button "+ Add to Trip" [ref=f9e434] [cursor=pointer]
+      - generic [ref=f9e435]:
+        - generic [ref=f9e436]: 👋 朋友
+        - generic [ref=f9e438]:
+          - generic [ref=f9e439]:
+            - generic [ref=f9e440]: 陈一鸣
+            - generic [ref=f9e441]: 大学同学 · Mission区 · 懂吃懂隐藏酒吧
+            - generic [ref=f9e442]: 💜 上次联系 2025年3月
+          - button "+ Add to Trip" [ref=f9e444] [cursor=pointer]
+        - generic [ref=f9e446]:
+          - generic [ref=f9e447]:
+            - generic [ref=f9e448]: Priya Mehta
+            - generic [ref=f9e449]: 前同事 @Stripe · SoMa
+          - button "+ Add to Trip" [ref=f9e451] [cursor=pointer]
+      - button "🎉 完成旅行 (Plan→Memory)" [active] [ref=f9e452] [cursor=pointer]
+  - text: <!-- chat bar -->
+  - generic [ref=f9e19]:
+    - generic [ref=f9e20] [cursor=pointer]: 💬 Chat · LLM 思考流 ▸
+    - generic [ref=f9e21]:
+      - 'textbox "试试: 把我移到SF / SF加一天 / 完成旅行" [ref=f9e22]'
+      - button "↑" [ref=f9e23] [cursor=pointer]
+  - text: "<!-- Under the Hood: full-screen graph -->"

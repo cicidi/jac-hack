@@ -1,0 +1,29 @@
+- generic [active] [ref=f16e1]:
+  - generic:
+    - generic:
+      - generic: TimeWeaver
+      - generic: 🌍 WORLD BOARD
+    - generic [ref=f16e3]:
+      - generic [ref=f16e4] [cursor=pointer]: "🧠 Tokyo: walkable ★★★"
+      - generic [ref=f16e5] [cursor=pointer]: "🍣 Tokyo: incredible sushi"
+    - generic [ref=f16e6]:
+      - heading "DESTINATIONS" [level=3] [ref=f16e7]
+      - generic [ref=f16e8] [cursor=pointer]:
+        - generic [ref=f16e9]: "[1] 🗽 New York"
+        - generic [ref=f16e10]: ★★☆ walkable
+      - generic [ref=f16e11] [cursor=pointer]:
+        - generic [ref=f16e12]: "[2] 🌉 San Francisco"
+        - generic [ref=f16e13]: ★★★ walkable
+      - generic [ref=f16e14] [cursor=pointer]:
+        - generic [ref=f16e15]: "[3] 🌴 Los Angeles"
+        - generic [ref=f16e16]: ★☆☆ car-city
+      - generic [ref=f16e17] [cursor=pointer]:
+        - generic [ref=f16e18]: "[4] 🗼 Paris"
+        - generic [ref=f16e19]: ★★★ walkable
+      - generic [ref=f16e20] [cursor=pointer]:
+        - generic [ref=f16e21]: "[5] 🏛 Rome"
+        - generic [ref=f16e22]: ★★☆ walkable
+    - generic:
+      - generic: 🏠 Shanghai (Home)
+      - generic: Click a city to plan your trip | Left=Rotate Right=Pan Scroll=Zoom | 1-5 Keys
+      - generic: 🟢 DeepSeek v4 Pro

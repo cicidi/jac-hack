@@ -1,0 +1,86 @@
+- generic [active] [ref=f21e1]:
+  - link "← Back" [ref=f21e2] [cursor=pointer]:
+    - /url: /
+  - generic [ref=f21e3]:
+    - generic [ref=f21e4]: 👩‍💻
+    - heading "📍 Tokyo, Japan · 李薇的旅行日记" [level=1] [ref=f21e5]
+    - generic [ref=f21e6]: March 2024 · 5 days · ¥8,000 budget · 小红书 @VitaWei
+  - generic [ref=f21e7]:
+    - heading "Day 1 — 到达东京！✨" [level=3] [ref=f21e8]
+    - paragraph [ref=f21e9]:
+      - text: 下午三点落地成田，Skyliner 直达上野。Airbnb 藏在巷子深处，推开窗就能看到神社的鸟居⛩️。晚上直奔
+      - strong [ref=f21e10]: 新宿思い出横丁
+      - text: ——窄到只能一个人过的巷子，两边全是烧鸟店，烟雾缭绕。第一家店老板是个70多岁的老爷爷，只会说日语，我指着鸡心说了句 "kore"，他烤出了我这辈子吃过最好吃的鸡心。汁水在嘴里爆开的瞬间，我知道——这趟来对了。
+    - generic [ref=f21e11]:
+      - generic [ref=f21e12]: "#烧鸟"
+      - generic [ref=f21e13]: "#思い出横丁"
+      - generic [ref=f21e14]: "#hiddenGem"
+  - generic [ref=f21e15]:
+    - heading "Day 2 — 步行狂魔模式 🚶‍♀️ 38,000步" [level=3] [ref=f21e16]
+    - paragraph [ref=f21e17]:
+      - text: 浅草 → 晴空塔 → 两国 → 秋叶原。东京真的太适合走路了——每个街区都不一样。吉祥寺的安静、下北泽的古着店、代官山的咖啡香。路上随便拐进一家地下拉面店，豚骨汤浓到
+      - strong [ref=f21e18]: 勺子能立住
+      - text: 。老板看我拍照，特意把碗转了个角度说 "kocchi no hou ga kirei dayo"（这边更好看）。这就是东京——连拉面师傅都有美学。
+    - generic [ref=f21e19]:
+      - generic [ref=f21e20]: "#步行城市"
+      - generic [ref=f21e21]: "#豚骨拉面"
+      - generic [ref=f21e22]: "#街拍"
+      - generic [ref=f21e23]: "#38k步"
+  - generic [ref=f21e24]:
+    - heading "Day 3 — 涉谷十字路口 → 明治神宫 🌅" [level=3] [ref=f21e25]
+    - paragraph [ref=f21e26]:
+      - text: SHIBUYA SKY 日落，整个东京尽收眼底。晚上去了只有
+      - strong [ref=f21e27]: 8个座位
+      - text: 的寿司店（提前两个月预约的！），主厨做了40年，每一贯都像艺术品。海胆入口即化，甜到不真实。大トロ的油脂在舌头上慢慢化开的时候，我觉得排两个月队也值了。
+    - generic [ref=f21e28]:
+      - generic [ref=f21e29]: "#SHIBUYASKY"
+      - generic [ref=f21e30]: "#omakase"
+      - generic [ref=f21e31]: "#海胆"
+      - generic [ref=f21e32]: "#寿司之神"
+  - generic [ref=f21e33]:
+    - heading "Day 4 — 镰仓一日游 🚃" [level=3] [ref=f21e34]
+    - paragraph [ref=f21e35]: 江之电沿着海岸线开，灌篮高手的那个路口全是打卡的人🏀。高德院的镰仓大佛，安静地坐了700多年。在镰仓高校前站拍到了和动画一模一样的画面。
+    - generic [ref=f21e36]:
+      - generic [ref=f21e37]: "#镰仓"
+      - generic [ref=f21e38]: "#灌篮高手"
+      - generic [ref=f21e39]: "#江之电"
+      - generic [ref=f21e40]: "#大佛"
+  - generic [ref=f21e41]:
+    - heading "Day 5 — 最后一天 🥲" [level=3] [ref=f21e42]
+    - paragraph [ref=f21e43]: 筑地市场凌晨5点看金枪鱼拍卖。离开前在代代木公园坐了一下午，看人来人往。在机场买了 Tokyo Banana 和 Royce 生巧克力。东京——我一定会再回来的。
+    - generic [ref=f21e44]:
+      - generic [ref=f21e45]: "#筑地市场"
+      - generic [ref=f21e46]: "#代代木公园"
+      - generic [ref=f21e47]: "#东京再会"
+  - generic [ref=f21e48]:
+    - heading "🧠 LLM 提取的记忆标签" [level=3] [ref=f21e49]
+    - paragraph [ref=f21e50]:
+      - code [ref=f21e51]: "[步行城市]"
+      - code [ref=f21e52]: "[街头小吃]"
+      - code [ref=f21e53]: "[寿司爱好者]"
+      - code [ref=f21e54]: "[寺庙游览]"
+      - code [ref=f21e55]: "[咖啡文化]"
+      - code [ref=f21e56]: "[隐藏小店]"
+      - code [ref=f21e57]: "[公共交通]"
+      - code [ref=f21e58]: "[夜市]"
+      - code [ref=f21e59]: "[海滨小镇]"
+      - code [ref=f21e60]: "[日落观景]"
+      - code [ref=f21e61]: "[omakase]"
+      - code [ref=f21e62]: "[古着购物]"
+    - heading "📊 关键偏好信号" [level=3] [ref=f21e63]
+    - paragraph [ref=f21e64]:
+      - text: 🔴
+      - strong [ref=f21e65]: 步行友好度 = 刚需。
+      - text: 38,000步的那一天是她最快乐的旅行记忆。
+    - paragraph [ref=f21e66]:
+      - text: 🔴
+      - strong [ref=f21e67]: 美食品质 > 预算。
+      - text: 愿意提前两个月预约对的寿司店。
+    - paragraph [ref=f21e68]:
+      - text: 🔴
+      - strong [ref=f21e69]: 真实性 > 观光化。
+      - text: 隐藏小巷 > 攻略景点。
+    - paragraph [ref=f21e70]:
+      - text: 🟡
+      - strong [ref=f21e71]: 视觉叙事很重要。
+      - text: 每一顿饭、每一条街都是内容。

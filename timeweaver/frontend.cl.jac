@@ -375,7 +375,7 @@ def:pub app -> JsxElement {
                 {render_category('friends', '👋', 'Friends', options.friends)}
                 {step >= 4 and <button onClick={do_finish}
                     style={{width: '100%', padding: '12px', borderRadius: '10px', border: 'none', cursor: 'pointer', fontSize: '14px', fontWeight: 700, background: 'linear-gradient(135deg,#c9a96e,#a08040)', color: '#1a1a2e'}}>
-                    🎉 完成旅行 (Plan→Memory)
+                    🎉 Complete Trip (Plan->Memory)
                 </button>}
             </div>}
         </div>
@@ -386,14 +386,14 @@ def:pub app -> JsxElement {
                      borderRadius: '14px', backdropFilter: 'blur(10px)', overflow: 'hidden'}}>
             <div onClick={toggle_chat}
                 style={{padding: '8px 12px', fontSize: '12px', color: '#c9a96e', cursor: 'pointer', borderBottom: '1px solid rgba(200,180,140,0.1)'}}>
-                💬 Chat · LLM 思考流 {('▾') if chat_open else ('▸')}
+                💬 Chat - LLM Thinking {('▾') if chat_open else ('▸')}
             </div>
             {chat_open and <div style={{maxHeight: '260px', overflowY: 'auto', padding: '8px'}}>
                 {render_messages()}
             </div>}
             <div style={{display: 'flex', padding: '8px', gap: '6px'}}>
                 <input value={chat_input} onChange={on_input} onKeyDown={on_input_key}
-                    placeholder="试试: 把我移到SF / SF加一天 / 完成旅行"
+                    placeholder="Try: go sf / sf +1 day / trip complete"
                     style={{flex: 1, background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(200,180,140,0.15)', borderRadius: '8px', padding: '8px', color: '#e8d5b7', fontSize: '12px', outline: 'none'}} />
                 <button onClick={do_send}
                     style={{padding: '8px 14px', borderRadius: '8px', border: 'none', background: '#c9a96e', color: '#1a1a2e', cursor: 'pointer', fontWeight: 700}}>↑</button>
@@ -407,13 +407,13 @@ def:pub app -> JsxElement {
                 <div style={{padding:'16px 24px',display:'flex',justifyContent:'space-between',alignItems:'center',borderBottom:'1px solid rgba(201,169,110,0.15)'}}>
                     <div style={{fontSize:'18px',fontWeight:700}}>🕸️ Under the Hood — <span style={{color:'#c9a96e'}}>The board IS the graph</span></div>
                     <button onClick={close_graph_full}
-                        style={{padding:'8px 16px',borderRadius:'10px',border:'1px solid #c9a96e',background:'transparent',color:'#c9a96e',cursor:'pointer'}}>✕ 关闭</button>
+                        style={{padding:'8px 16px',borderRadius:'10px',border:'1px solid #c9a96e',background:'transparent',color:'#c9a96e',cursor:'pointer'}}>✕ Close</button>
                 </div>
                 <div style={{flex:1,padding:'16px 24px 24px',overflow:'auto'}}>
                     <GraphView graph={graph} highlights={highlights} fullscreen={True} />
                 </div>
                 <div style={{padding:'0 24px 16px',fontSize:'12px',color:'#888'}}>
-                    一个文件,一张图,walker 在上面走。记忆和计划是同一节点类型,只差一个 kind 字段。
+                    One file. One graph. Walkers on top. Memory and plan are one node type, one kind field apart.
                 </div>
             </div>
         </div>}

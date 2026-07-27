@@ -1,0 +1,6 @@
+- alert [ref=e3]:
+  - alert [ref=e4]:
+    - heading "🚨 Something went wrong" [level=2] [ref=e5]
+    - paragraph [ref=e6]: An unexpected error occurred. Please try again.
+    - generic [ref=e7]: Class constructor GO cannot be invoked without 'new'
+    - button "🔄 Try again" [ref=e8] [cursor=pointer]

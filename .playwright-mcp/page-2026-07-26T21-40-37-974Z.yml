@@ -1,0 +1,83 @@
+- generic [active] [ref=f4e1]:
+  - generic:
+    - generic:
+      - generic: TimeWeaver
+      - generic:
+        - generic: JOURNEY BOARD
+        - generic: ITINERARY
+        - generic: Under the hood
+    - generic [ref=f4e4]:
+      - generic [ref=f4e5] [cursor=pointer]: "🧠 Tokyo: walkable cities ★★★"
+      - generic [ref=f4e6] [cursor=pointer]: "🍣 Tokyo: incredible sushi"
+    - generic [ref=f4e7]:
+      - generic [ref=f4e8] [cursor=pointer]:
+        - generic [ref=f4e9]: 🗽 New York
+        - generic [ref=f4e10]:
+          - text: ★★☆
+          - generic [ref=f4e11]: walkable
+      - generic [ref=f4e12] [cursor=pointer]:
+        - generic [ref=f4e13]: 🌉 San Francisco
+        - generic [ref=f4e14]:
+          - text: ★★★
+          - generic [ref=f4e15]: walkable
+      - generic [ref=f4e16] [cursor=pointer]:
+        - generic [ref=f4e17]: 🌴 Los Angeles
+        - generic [ref=f4e18]:
+          - text: ★☆☆
+          - generic [ref=f4e19]: car-city
+      - generic [ref=f4e20] [cursor=pointer]:
+        - generic [ref=f4e21]: 🗼 Paris
+        - generic [ref=f4e22]:
+          - text: ★★★
+          - generic [ref=f4e23]: walkable
+      - generic [ref=f4e24] [cursor=pointer]:
+        - generic [ref=f4e25]: 🏛 Rome
+        - generic [ref=f4e26]:
+          - text: ★★☆
+          - generic [ref=f4e27]: walkable
+    - generic [ref=f4e28]:
+      - button "✈️ Plane ~2h" [ref=f4e29] [cursor=pointer]:
+        - generic [ref=f4e30]: ✈️
+        - generic [ref=f4e31]: Plane
+        - generic [ref=f4e32]: ~2h
+      - button "🚗 Car ~6h":
+        - generic: 🚗
+        - generic: Car
+        - generic: ~6h
+      - button "🚄 Train ~4h":
+        - generic: 🚄
+        - generic: Train
+        - generic: ~4h
+    - generic: ✈️ Flying to San Francisco...
+    - generic [ref=f4e38]:
+      - 'textbox "Tell the AI a memory... (try: I had great ramen in LA)" [ref=f4e39]'
+      - button "↑" [ref=f4e40] [cursor=pointer]
+    - generic:
+      - generic: 🏠 Shanghai (Home)
+      - generic: Selected San Francisco — choose transport mode
+      - generic: 🟢 DeepSeek v4 Pro
+  - generic:
+    - generic: UNITED STATES
+    - generic: EUROPE
+    - generic: New York
+    - generic: ★★☆
+    - generic: San Francisco
+    - generic: ★★★
+    - generic: Los Angeles
+    - generic: ★☆☆
+    - generic: Paris
+    - generic: ★★★
+    - generic: Rome
+    - generic: ★★☆
+    - generic: 🏠 Shanghai
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: 🚗
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: 🚗

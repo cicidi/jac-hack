@@ -1,0 +1,61 @@
+- generic [ref=f8e3]:
+  - generic [ref=f8e4]:
+    - generic:
+      - generic: 🏠 Shanghai
+      - generic: San Francisco
+      - generic: ★★★ 94%
+      - generic: Los Angeles
+      - generic: ★ 38%
+      - generic: New York
+      - generic: ★★ 78%
+      - generic: Paris
+      - generic: ★★ 82%
+      - generic: Rome
+      - generic: ★★ 65%
+      - generic: ✈️
+      - generic: ✈️
+      - generic: ✈️
+      - generic: ✈️
+      - generic: ✈️
+  - text: <!-- top bar -->
+  - generic [ref=f8e6]:
+    - generic [ref=f8e7]: TimeWeaver
+    - generic [ref=f8e8]:
+      - generic [ref=f8e9]: ✓ ① 选城市
+      - generic [ref=f8e10]: ② 选交通
+      - generic [ref=f8e11]: ③ 加行程
+      - generic [ref=f8e12]: ④ 出发
+      - button "🎥 视角" [ref=f8e13] [cursor=pointer]
+      - button "🔍 Under the Hood" [ref=f8e14] [cursor=pointer]
+  - text: <!-- right panel -->
+  - generic [ref=f8e15]:
+    - generic [ref=f8e16]:
+      - button "🌆 城市" [ref=f8e17] [cursor=pointer]
+      - button "🕸️ Graph" [ref=f8e18] [cursor=pointer]
+    - generic [ref=f8e24]:
+      - generic [ref=f8e25]: DESTINATIONS — 点击开始
+      - generic [ref=f8e26] [cursor=pointer]:
+        - generic [ref=f8e27]: San Francisco
+        - generic [ref=f8e28]: 94% walkable · sushi
+      - generic [ref=f8e29] [cursor=pointer]:
+        - generic [ref=f8e30]: Los Angeles
+        - generic [ref=f8e31]: 38% car-city ⚠️
+      - generic [ref=f8e32] [cursor=pointer]:
+        - generic [ref=f8e33]: New York
+        - generic [ref=f8e34]: 78% walkable · 24h
+      - generic [ref=f8e35] [cursor=pointer]:
+        - generic [ref=f8e36]: Paris
+        - generic [ref=f8e37]: 82% walkable · café
+      - generic [ref=f8e38] [cursor=pointer]:
+        - generic [ref=f8e39]: Rome
+        - generic [ref=f8e40]: 65% walkable · history
+    - generic [ref=f8e41]:
+      - generic [ref=f8e42]: ② 选交通工具 →
+      - button "✈️ 飞机出发" [ref=f8e43] [cursor=pointer]
+  - text: <!-- chat bar -->
+  - generic [ref=f8e19]:
+    - generic [ref=f8e20] [cursor=pointer]: 💬 Chat · LLM 思考流 ▸
+    - generic [ref=f8e21]:
+      - 'textbox "试试: 把我移到SF / SF加一天 / 完成旅行" [ref=f8e22]'
+      - button "↑" [ref=f8e23] [cursor=pointer]
+  - text: "<!-- Under the Hood: full-screen graph -->"

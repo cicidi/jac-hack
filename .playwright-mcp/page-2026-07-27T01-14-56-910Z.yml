@@ -1,0 +1,40 @@
+- generic [ref=f9e3]:
+  - generic [ref=f9e4]:
+    - generic:
+      - generic: Golden Gate Bridge
+      - generic: 免费
+      - generic: Alcatraz Island
+      - generic: ¥300
+      - generic: Ferry Building
+      - generic: 免费
+      - generic: Omakase (Japantown)
+      - generic: ¥800/人
+      - generic: Ferry Building 海鲜
+      - generic: ¥200/人
+      - generic: Mission 屋顶酒吧
+      - generic: ¥150/人
+      - generic: 陈一鸣
+      - generic: Priya Mehta
+      - generic: 🏙️ San Francisco
+  - text: <!-- top bar -->
+  - generic [ref=f9e6]:
+    - generic [ref=f9e7]: TimeWeaver
+    - generic [ref=f9e8]:
+      - generic [ref=f9e9]: ✓ ① 选城市
+      - generic [ref=f9e10]: ✓ ② 选交通
+      - generic [ref=f9e11]: ✓ ③ 加行程
+      - generic [ref=f9e12]: ④ 出发
+      - button "🎥 视角" [ref=f9e13] [cursor=pointer]
+      - button "🔍 Under the Hood" [ref=f9e14] [cursor=pointer]
+      - button "← 世界棋盘" [ref=f9e44] [cursor=pointer]
+  - text: <!-- right panel -->
+  - generic [ref=f9e16]:
+    - button "🏙️ San Francisco" [ref=f9e45] [cursor=pointer]
+    - button "🕸️ Graph" [active] [ref=f9e18] [cursor=pointer]
+  - text: <!-- chat bar -->
+  - generic [ref=f9e19]:
+    - generic [ref=f9e20] [cursor=pointer]: 💬 Chat · LLM 思考流 ▸
+    - generic [ref=f9e21]:
+      - 'textbox "试试: 把我移到SF / SF加一天 / 完成旅行" [ref=f9e22]'
+      - button "↑" [ref=f9e23] [cursor=pointer]
+  - text: "<!-- Under the Hood: full-screen graph -->"

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="VcsDirectoryMappings">
+    <mapping directory="$PROJECT_DIR$/reference/Agentic-AI" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/Algo" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/Jac-Model-Studio" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/JaseciForge" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/PromptCompEval" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/ZSB_grav_site" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/agentic-ai-tutorial" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/archived-jaseci" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/damage-assessment-models" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/eecs-449-projects" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/gap-insurance-claim-agent-demo" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/highlightjs-jac" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/homebrew-jac" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/inr-codelabs" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/jac" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/jac-client-examples" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/jac-client-playground" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/jac-client-templates" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/jac-cloud" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/jac-load-test" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/jac-mcp-playground" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/jac-mini-coder" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/jac-orc-manifests" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/jac-pre-commit" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/jac-shadcn" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/jac-vim" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/jac-vision" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/jac-vscode" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/jac_ml_experiments" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/jac_playground" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/jac_site" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/jaclang-jupyter" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/jacpacks" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/jaseci-asplos-tutorial-2026" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/jaseci-blogs" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/jaseci-llmdocs" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/jaseci-programs" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/jaseci-studio" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/jaseci-tilt" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/jaseci-webkit" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/jaseci-website" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/jaseci_bible" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/jaseci_tutorial_code" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/jasketch" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/littleX" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/llvm-slice" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/mcp-inspector-lite" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/mtllm-evaluation" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/newsletter" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/perfect" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/playground" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/slam" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/take-home-ai-engineer" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/the-jac-workshop" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/this_is_jac" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/this_is_not_jac" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/tree-sitter-jac" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/reference/vlm-research" vcs="Git" />
+  </component>
+</project>

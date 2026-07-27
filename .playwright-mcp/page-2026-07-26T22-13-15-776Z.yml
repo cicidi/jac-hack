@@ -1,0 +1,172 @@
+- generic [active] [ref=f15e1]:
+  - generic:
+    - generic:
+      - generic: TimeWeaver
+      - generic:
+        - generic [ref=f15e24] [cursor=pointer]: ← Back to World
+        - generic: 🏙️ San Francisco
+    - generic [ref=f15e4]:
+      - generic [ref=f15e5] [cursor=pointer]: "🧠 Tokyo: walkable ★★★"
+      - generic [ref=f15e6] [cursor=pointer]: "🍣 Tokyo: incredible sushi"
+    - generic [ref=f15e7]:
+      - heading "🏙️ San Francisco" [level=3] [ref=f15e25]
+      - generic [ref=f15e26]:
+        - generic [ref=f15e27]:
+          - generic [ref=f15e28]: ✈️
+          - text: Flights to San Francisco
+        - generic [ref=f15e29] [cursor=pointer]:
+          - generic [ref=f15e30]:
+            - generic [ref=f15e31]: China Eastern MU589
+            - generic [ref=f15e32]: $680
+          - generic [ref=f15e33]: PVG→SFO · 11h direct · Departs 10:00 AM
+          - generic [ref=f15e34]: Best value
+        - generic [ref=f15e35] [cursor=pointer]:
+          - generic [ref=f15e36]:
+            - generic [ref=f15e37]: United Airlines UA858
+            - generic [ref=f15e38]: $750
+          - generic [ref=f15e39]: PVG→SFO · 11.5h direct · Departs 1:30 PM
+          - generic [ref=f15e40]: More legroom
+        - generic [ref=f15e41] [cursor=pointer]:
+          - generic [ref=f15e42]:
+            - generic [ref=f15e43]: Cathay Pacific CX870
+            - generic [ref=f15e44]: $550
+          - generic [ref=f15e45]: PVG→HKG→SFO · 15h · Departs 8:00 AM
+          - generic [ref=f15e46]: Cheapest
+      - generic [ref=f15e47]:
+        - generic [ref=f15e48]:
+          - generic [ref=f15e49]: 🏨
+          - text: Hotels
+        - generic [ref=f15e50] [cursor=pointer]:
+          - generic [ref=f15e51]:
+            - generic [ref=f15e52]: Fairmont San Francisco
+            - generic [ref=f15e53]: $320/night
+          - generic [ref=f15e54]: Nob Hill · 4.8★ · Bay view room
+          - generic [ref=f15e55]: Luxury
+        - generic [ref=f15e56] [cursor=pointer]:
+          - generic [ref=f15e57]:
+            - generic [ref=f15e58]: Hotel Zephyr
+            - generic [ref=f15e59]: $180/night
+          - generic [ref=f15e60]: Fisherman's Wharf · 4.5★ · Nautical theme
+          - generic [ref=f15e61]: Trendy
+        - generic [ref=f15e62] [cursor=pointer]:
+          - generic [ref=f15e63]:
+            - generic [ref=f15e64]: HI SF Downtown
+            - generic [ref=f15e65]: $65/night
+          - generic [ref=f15e66]: Union Square · 4.2★ · Social hostel vibe
+          - generic [ref=f15e67]: Budget
+      - generic [ref=f15e68]:
+        - generic [ref=f15e69]:
+          - generic [ref=f15e70]: 🍽️
+          - text: Restaurants
+        - generic [ref=f15e71] [cursor=pointer]:
+          - generic [ref=f15e72]:
+            - generic [ref=f15e73]: Omakase (Japantown)
+            - generic [ref=f15e74]: $$$
+          - generic [ref=f15e75]: Traditional omakase · 4.8★ · "Better than Tokyo?"
+          - generic [ref=f15e76]: 🍣 AI pick — matches Tokyo memory
+        - generic [ref=f15e77] [cursor=pointer]:
+          - generic [ref=f15e78]:
+            - generic [ref=f15e79]: State Bird Provisions
+            - generic [ref=f15e80]: $$
+          - generic [ref=f15e81]: American dim-sum style · 4.6★ · Michelin star
+          - generic [ref=f15e82]: SF classic
+        - generic [ref=f15e83] [cursor=pointer]:
+          - generic [ref=f15e84]:
+            - generic [ref=f15e85]: La Taqueria (Mission)
+            - generic [ref=f15e86]: $
+          - generic [ref=f15e87]: Legendary burritos · 4.7★ · No rice, all flavor
+          - generic [ref=f15e88]: Local favorite
+      - generic [ref=f15e89]:
+        - generic [ref=f15e90]:
+          - generic [ref=f15e91]: 🎯
+          - text: Attractions
+        - generic [ref=f15e92] [cursor=pointer]:
+          - generic [ref=f15e93]:
+            - generic [ref=f15e94]: Golden Gate Bridge
+            - generic [ref=f15e95]: Free
+          - generic [ref=f15e96]: Walk/bike across · 1.7 miles · Iconic views
+          - generic [ref=f15e97]: Must do
+        - generic [ref=f15e98] [cursor=pointer]:
+          - generic [ref=f15e99]:
+            - generic [ref=f15e100]: Alcatraz Island
+            - generic [ref=f15e101]: $41
+          - generic [ref=f15e102]: Former prison tour · Ferry ride · Audio guide
+          - generic [ref=f15e103]: History
+        - generic [ref=f15e104] [cursor=pointer]:
+          - generic [ref=f15e105]:
+            - generic [ref=f15e106]: Ferry Building Marketplace
+            - generic [ref=f15e107]: Free entry
+          - generic [ref=f15e108]: Artisan food hall · Bay views · Saturday farmers market
+          - generic [ref=f15e109]: Foodie
+      - generic [ref=f15e110]:
+        - generic [ref=f15e111]:
+          - generic [ref=f15e112]: 👋
+          - text: Friends in Town
+        - generic [ref=f15e113] [cursor=pointer]:
+          - generic [ref=f15e114]:
+            - generic [ref=f15e115]: Alex Chen
+            - generic [ref=f15e116]: undefined
+          - generic [ref=f15e117]: College roommate · Lives in Mission · "Best dim sum in Richmond!"
+        - generic [ref=f15e118] [cursor=pointer]:
+          - generic [ref=f15e119]:
+            - generic [ref=f15e120]: Priya Mehta
+            - generic [ref=f15e121]: undefined
+          - generic [ref=f15e122]: Ex-colleague @ Stripe · SoMa · "Free this weekend — hike + food?"
+        - generic [ref=f15e123] [cursor=pointer]:
+          - generic [ref=f15e124]:
+            - generic [ref=f15e125]: Marcus Williams
+            - generic [ref=f15e126]: undefined
+          - generic [ref=f15e127]: Startup founder · Dogpatch · "Come see our new office!"
+      - button "✅ Confirm Booking" [ref=f15e128] [cursor=pointer]
+    - generic: ✈️ Arrived in San Francisco!
+    - generic:
+      - generic: 🏠 Shanghai (Home)
+      - generic: 📍 San Francisco — explore the city
+      - generic: 🟢 DeepSeek v4 Pro
+  - generic:
+    - generic: UNITED STATES
+    - generic: EUROPE
+    - generic: New York
+    - generic: ★★☆
+    - generic: San Francisco
+    - generic: ★★★
+    - generic: Los Angeles
+    - generic: ★☆☆
+    - generic: Paris
+    - generic: ★★★
+    - generic: Rome
+    - generic: ★★☆
+    - generic: 🏠 Shanghai
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: 🚗
+    - generic: ✈️
+    - generic: 🚗
+    - generic: 🚄
+    - generic: 🌉
+    - generic: Golden Gate Bridge
+    - generic: Free
+    - generic: 🏝️
+    - generic: Alcatraz Island
+    - generic: $41
+    - generic: 🏛️
+    - generic: Ferry Building Marketplace
+    - generic: Free entry
+    - generic: 🍽️
+    - generic: Omakase (Japantown)
+    - generic: $$$
+    - generic: 🍽️
+    - generic: State Bird Provisions
+    - generic: $$
+    - generic: 🍽️
+    - generic: La Taqueria (Mission)
+    - generic: $
+    - generic: 👤
+    - generic: Alex Chen
+    - generic: 👤
+    - generic: Priya Mehta
+    - generic: 🏙️ San Francisco

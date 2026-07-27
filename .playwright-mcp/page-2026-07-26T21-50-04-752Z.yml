@@ -1,0 +1,101 @@
+- generic [active] [ref=f8e1]:
+  - generic:
+    - generic:
+      - generic: TimeWeaver
+      - generic: 🌍 WORLD BOARD
+    - generic [ref=f8e4]:
+      - generic [ref=f8e5] [cursor=pointer]: "🧠 Tokyo: walkable ★★★"
+      - generic [ref=f8e6] [cursor=pointer]: "🍣 Tokyo: incredible sushi"
+    - generic [ref=f8e7]:
+      - heading "DESTINATIONS" [level=3] [ref=f8e107]
+      - generic [ref=f8e108] [cursor=pointer]:
+        - generic [ref=f8e109]: 🗽 New York
+        - generic [ref=f8e110]: ★★☆ walkable match
+      - generic [ref=f8e111] [cursor=pointer]:
+        - generic [ref=f8e112]: 🌉 San Francisco
+        - generic [ref=f8e113]: ★★★ walkable match
+      - generic [ref=f8e114] [cursor=pointer]:
+        - generic [ref=f8e115]: 🌴 Los Angeles
+        - generic [ref=f8e116]: ★☆☆ car-city
+      - generic [ref=f8e117] [cursor=pointer]:
+        - generic [ref=f8e118]: 🗼 Paris
+        - generic [ref=f8e119]: ★★★ walkable match
+      - generic [ref=f8e120] [cursor=pointer]:
+        - generic [ref=f8e121]: 🏛 Rome
+        - generic [ref=f8e122]: ★★☆ walkable match
+    - generic [ref=f8e24]:
+      - button "✈️ Plane" [ref=f8e25] [cursor=pointer]:
+        - generic [ref=f8e26]: ✈️
+        - generic [ref=f8e27]: Plane
+      - button "🚗 Car":
+        - generic: 🚗
+        - generic: Car
+      - button "🚄 Train":
+        - generic: 🚄
+        - generic: Train
+    - generic: 🧠 DeepSeek searched SF — found 7 spots + 2 friends
+    - generic [ref=f8e32]:
+      - 'textbox "Tell the AI a memory... (try: I have a friend in SF)" [ref=f8e33]'
+      - button "↑" [ref=f8e34] [cursor=pointer]
+    - generic:
+      - generic: 🏠 Shanghai (Home)
+      - generic: Click a city card or landmark to enter
+      - generic: 🟢 DeepSeek v4 Pro
+  - generic:
+    - generic: UNITED STATES
+    - generic: EUROPE
+    - generic: New York
+    - generic: ★★☆
+    - generic: San Francisco
+    - generic: ★★★
+    - generic: Los Angeles
+    - generic: ★☆☆
+    - generic: Paris
+    - generic: ★★★
+    - generic: Rome
+    - generic: ★★☆
+    - generic: 🏠 Shanghai
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: 🚗
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: 🚗
+    - generic: 🌉
+    - generic: Golden Gate Bridge
+    - generic: Free
+    - generic: 🏛️
+    - generic: Alcatraz Island
+    - generic: $41
+    - generic: 🍜
+    - generic: Ferry Building
+    - generic: Free entry
+    - generic: 🏛️
+    - generic: Cable Car Museum
+    - generic: Free
+    - generic: 🍜
+    - generic: Mission District
+    - generic: Free
+    - generic: 🏔️
+    - generic: Twin Peaks
+    - generic: Free
+    - generic: 🎡
+    - generic: Fisherman's Wharf
+    - generic: Free
+    - generic: 🍣
+    - generic: Omakase (Japantown)
+    - generic: $$$
+    - generic: 🧑‍💻
+    - generic: Alex Chen
+    - generic: Free
+    - generic: 👩‍💼
+    - generic: Priya Mehta
+    - generic: Free
+    - generic: San Francisco
+    - generic: ✨ ATTRACTIONS
+    - generic: 👋 FRIENDS

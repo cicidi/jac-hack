@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="flickr_subset">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/reference/vlm-research/experiments/prompting/flickr/flickr_subset.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

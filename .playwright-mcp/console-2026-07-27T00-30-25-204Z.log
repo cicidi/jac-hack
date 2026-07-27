@@ -1,0 +1,8 @@
+[      29ms] [ERROR] TypeError: Class constructor GO cannot be invoked without 'new'
+    at _N.init (http://localhost:8098/static/client.js?hash=95af81e7d58e0b7065fd95019b2ff12ba2abea9c1ced49905f6d6966fe2f0954:3784:25863)
+    at http://localhost:8098/static/client.js?hash=95af81e7d58e0b7065fd95019b2ff12ba2abea9c1ced49905f6d6966fe2f0954:3784:33514
+    at gu (http://localhost:8098/static/client.js?hash=95af81e7d58e0b7065fd95019b2ff12ba2abea9c1ced49905f6d6966fe2f0954:32:24543)
+    at fs (http://localhost:8098/static/client.js?hash=95af81e7d58e0b7065fd95019b2ff12ba2abea9c1ced49905f6d6966fe2f0954:32:43054)
+    at http://localhost:8098/static/client.js?hash=95af81e7d58e0b7065fd95019b2ff12ba2abea9c1ced49905f6d6966fe2f0954:32:41279
+    at $ (http://localhost:8098/static/client.js?hash=95af81e7d58e0b7065fd95019b2ff12ba2abea9c1ced49905f6d6966fe2f0954:17:1600)
+    at MessagePort.se (http://localhost:8098/static/client.js?hash=95af81e7d58e0b7065fd95019b2ff12ba2abea9c1ced49905f6d6966fe2f0954:17:1966) @ http://localhost:8098/static/client.js?hash=95af81e7d58e0b7065fd95019b2ff12ba2abea9c1ced49905f6d6966fe2f0954:31

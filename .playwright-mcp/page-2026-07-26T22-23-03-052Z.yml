@@ -1,0 +1,63 @@
+- generic [active] [ref=f19e1]:
+  - generic:
+    - generic:
+      - generic: TimeWeaver
+      - generic: 🌍 WORLD BOARD
+    - generic [ref=f19e4]:
+      - generic [ref=f19e5] [cursor=pointer]: "🧠 Tokyo: walkable ★★★"
+      - generic [ref=f19e6] [cursor=pointer]: "🍣 Tokyo: incredible sushi"
+    - generic [ref=f19e7]:
+      - generic [ref=f19e8]:
+        - button "💬 Chat" [ref=f19e9] [cursor=pointer]
+        - button "📖 Diary" [ref=f19e10] [cursor=pointer]
+      - generic [ref=f19e12]:
+        - strong [ref=f19e13]: 🧠 TimeWeaver
+        - text: Welcome! Your Tokyo memories are loaded. Click a city to start planning your next trip.
+      - generic [ref=f19e14]:
+        - textbox "Ask anything... (e.g. find me hotels in SF)" [ref=f19e15]
+        - button "↑" [ref=f19e16] [cursor=pointer]
+    - generic [ref=f19e17]:
+      - heading "DESTINATIONS" [level=3] [ref=f19e18]
+      - generic [ref=f19e19] [cursor=pointer]:
+        - generic [ref=f19e20]: "[1] 🗽 New York"
+        - generic [ref=f19e21]: ★★☆ walkable
+      - generic [ref=f19e22] [cursor=pointer]:
+        - generic [ref=f19e23]: "[2] 🌉 San Francisco"
+        - generic [ref=f19e24]: ★★★ walkable
+      - generic [ref=f19e25] [cursor=pointer]:
+        - generic [ref=f19e26]: "[3] 🌴 Los Angeles"
+        - generic [ref=f19e27]: ★☆☆ car-city
+      - generic [ref=f19e28] [cursor=pointer]:
+        - generic [ref=f19e29]: "[4] 🗼 Paris"
+        - generic [ref=f19e30]: ★★★ walkable
+      - generic [ref=f19e31] [cursor=pointer]:
+        - generic [ref=f19e32]: "[5] 🏛 Rome"
+        - generic [ref=f19e33]: ★★☆ walkable
+    - generic:
+      - generic: 🏠 Shanghai (Home)
+      - generic: Click a city to plan your trip | Left=Rotate Right=Pan Scroll=Zoom | 1-5 Keys
+      - generic: 🟢 DeepSeek v4 Pro
+  - generic:
+    - generic: UNITED STATES
+    - generic: EUROPE
+    - generic: New York
+    - generic: ★★☆
+    - generic: San Francisco
+    - generic: ★★★
+    - generic: Los Angeles
+    - generic: ★☆☆
+    - generic: Paris
+    - generic: ★★★
+    - generic: Rome
+    - generic: ★★☆
+    - generic: 🏠 Shanghai
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: ✈️
+    - generic: 🚗
+    - generic: ✈️
+    - generic: 🚗
+    - generic: 🚄

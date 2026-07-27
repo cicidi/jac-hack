@@ -1,0 +1,2 @@
+[      56ms] [WARNING] [.WebGL-0x3f94000f5e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels @ http://localhost:8098/timeweaver:0
+[      69ms] [WARNING] [.WebGL-0x3f94000f5e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat) @ http://localhost:8098/timeweaver:0

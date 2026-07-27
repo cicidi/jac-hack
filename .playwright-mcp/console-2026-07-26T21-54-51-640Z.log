@@ -1,0 +1,7 @@
+[      57ms] [LOG] ✅ TimeWeaver — recursive drill-down ready @ http://localhost:8098/timeweaver-ui-3d-mockup.html:1391
+[      57ms] [LOG] 🖱️ Click city card → enter city (LLM generates content) @ http://localhost:8098/timeweaver-ui-3d-mockup.html:1392
+[      57ms] [LOG] 🖱️ Double-click landmark → enter city @ http://localhost:8098/timeweaver-ui-3d-mockup.html:1393
+[      57ms] [LOG] 🔙 Back button → return to world @ http://localhost:8098/timeweaver-ui-3d-mockup.html:1394
+[      57ms] [LOG] 💬 Chat "I have a friend in SF" → memory capture @ http://localhost:8098/timeweaver-ui-3d-mockup.html:1395
+[    7732ms] [LOG] 🏙️ enterCity called for sf @ http://localhost:8098/timeweaver-ui-3d-mockup.html:995
+[    7734ms] [LOG] ✅ City board built for sf: 10 items, 18 children, pos=(-12,0,-2) @ http://localhost:8098/timeweaver-ui-3d-mockup.html:803

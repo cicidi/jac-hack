@@ -1,0 +1,5 @@
+[      71ms] [LOG] ✅ TimeWeaver — recursive drill-down ready @ http://localhost:8098/timeweaver-ui-3d-mockup.html:1282
+[      71ms] [LOG] 🖱️ Click city card → enter city (LLM generates content) @ http://localhost:8098/timeweaver-ui-3d-mockup.html:1283
+[      72ms] [LOG] 🖱️ Double-click landmark → enter city @ http://localhost:8098/timeweaver-ui-3d-mockup.html:1284
+[      72ms] [LOG] 🔙 Back button → return to world @ http://localhost:8098/timeweaver-ui-3d-mockup.html:1285
+[      72ms] [LOG] 💬 Chat "I have a friend in SF" → memory capture @ http://localhost:8098/timeweaver-ui-3d-mockup.html:1286

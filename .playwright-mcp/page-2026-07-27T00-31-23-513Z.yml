@@ -1,0 +1,22 @@
+- generic [ref=f2e3]:
+  - text: <!-- top bar -->
+  - generic [ref=f2e6]:
+    - generic [ref=f2e7]: TimeWeaver
+    - generic [ref=f2e8]:
+      - generic [ref=f2e9]: ① 选城市
+      - generic [ref=f2e10]: ② 选交通
+      - generic [ref=f2e11]: ③ 加行程
+      - generic [ref=f2e12]: ④ 出发
+      - button "🎥 视角" [ref=f2e13] [cursor=pointer]
+      - button "🔍 Under the Hood" [ref=f2e14] [cursor=pointer]
+  - text: <!-- right panel -->
+  - generic [ref=f2e16]:
+    - button "🌆 城市" [ref=f2e17] [cursor=pointer]
+    - button "🕸️ Graph" [ref=f2e18] [cursor=pointer]
+  - text: <!-- chat bar -->
+  - generic [ref=f2e19]:
+    - generic [ref=f2e20] [cursor=pointer]: 💬 Chat · LLM 思考流 ▸
+    - generic [ref=f2e21]:
+      - 'textbox "试试: 把我移到SF / SF加一天 / 完成旅行" [ref=f2e22]'
+      - button "↑" [ref=f2e23] [cursor=pointer]
+  - text: "<!-- Under the Hood: full-screen graph -->"
