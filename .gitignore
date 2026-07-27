@@ -1,0 +1,7 @@
+.jac/
+reference/
+__pycache__/
+*.pyc
+node_modules/
+.jac/data/
+.jac/client/

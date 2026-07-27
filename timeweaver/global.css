@@ -1,0 +1,34 @@
+/* TimeWeaver — Global styles */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: #1a1a2e;
+  color: #e8d5b7;
+  font-family: system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: rgba(200,180,140,0.3); border-radius: 2px; }
+
+/* Card hover effects */
+.hover\:border-gold:hover { border-color: #c9a96e !important; }
+
+/* Gold accent */
+.text-gold { color: #c9a96e; }
+.border-gold { border-color: #c9a96e; }
+.bg-gold { background: linear-gradient(135deg, #c9a96e, #a08040); }
+
+/* AI recommendation glow */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(153, 68, 255, 0.3); }
+  50% { box-shadow: 0 0 16px rgba(153, 68, 255, 0.6); }
+}
+.ai-glow { animation: glow-pulse 2s ease-in-out infinite; }
+
+/* Toast animation */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.toast-enter { animation: fade-in-up 0.3s ease; }

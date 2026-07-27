@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Why Jac for TimeWeaver — Brief</title>
+<style>
+:root {
+  --paper: #FAFAF5; --ink: #1A1A1A; --ink-muted: rgba(26,26,26,0.65); --ink-subtle: rgba(26,26,26,0.40);
+  --signal: #D9430D; --signal-soft: rgba(217,67,13,0.08);
+  --hairline: rgba(26,26,26,0.12);
+  --font-serif: Georgia, 'Times New Roman', 'Noto Serif CJK SC', 'Source Han Serif SC', serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+*{box-sizing:border-box}
+body{max-width:720px;margin:0 auto;padding:48px 24px 96px;font-family:var(--font-sans);background:var(--paper);color:var(--ink);line-height:1.7;font-size:17px}
+.masthead{margin-bottom:48px;padding-bottom:32px;border-bottom:1px solid var(--hairline)}
+.kicker{font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--signal);margin:0 0 8px}
+h1{font-family:var(--font-serif);font-size:clamp(2.4rem,5vw,3.6rem);font-weight:700;line-height:1.15;margin:0 0 16px;letter-spacing:-.01em}
+.dek{font-size:1.15rem;color:var(--ink-muted);margin:0 0 20px;line-height:1.55;max-width:60ch}
+.meta{font-family:var(--font-mono);font-size:.8rem;color:var(--ink-subtle);display:flex;gap:20px}
+h2{font-family:var(--font-sans);font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-subtle);margin:56px 0 16px;padding-bottom:8px;border-bottom:1px solid var(--hairline)}
+h3{font-size:1.25rem;font-weight:600;margin:32px 0 10px}
+p{max-width:60ch;margin:0 0 14px}
+code{font-family:var(--font-mono);background:rgba(0,0,0,.04);padding:1px 5px;border-radius:3px;font-size:.88em}
+pre{background:rgba(0,0,0,.03);border:1px solid var(--hairline);padding:16px 20px;overflow-x:auto;font-size:13px;line-height:1.55;margin:16px 0}
+pre code{background:none;padding:0}
+.highlight{background:var(--signal-soft);border-left:4px solid var(--signal);padding:16px 20px;margin:24px 0}
+.highlight .hl{font-family:var(--font-mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--signal);margin-bottom:6px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin:24px 0}
+.metric{text-align:center;padding:20px 16px;border:1px solid var(--hairline)}
+.metric .val{font-family:var(--font-serif);font-size:2.2rem;color:var(--signal)}
+.metric .lbl{font-size:.8rem;color:var(--ink-muted);margin-top:4px}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:.92rem}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--hairline)}
+th{font-family:var(--font-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-subtle);font-weight:600}
+.callout{padding:14px 18px;border-left:3px solid var(--signal);background:var(--signal-soft);margin:20px 0;font-size:.95rem}
+.lang-bar{display:flex;justify-content:flex-end;margin-bottom:32px}
+.lang-bar button{font-family:var(--font-mono);font-size:.78rem;padding:6px 14px;border:1px solid var(--hairline);background:var(--paper);color:var(--ink-muted);border-radius:20px;cursor:pointer}
+.lang-bar button:hover{color:var(--signal);border-color:var(--signal)}
+footer{margin-top:64px;padding-top:16px;border-top:1px solid var(--hairline);font-family:var(--font-mono);font-size:.75rem;color:var(--ink-subtle)}
+.pros,.cons{padding:14px 18px;margin:12px 0;border-left:3px solid}
+.pros{border-left-color:#047857;background:rgba(4,120,87,0.06)}
+.cons{border-left-color:#B91C1C;background:rgba(185,28,28,0.05)}
+.pros h4{color:#047857;margin:0 0 6px;font-size:.9rem}
+.cons h4{color:#B91C1C;margin:0 0 6px;font-size:.9rem}
+@media(max-width:600px){body{padding:24px 16px 64px}h1{font-size:2rem}}
+@media print{body{max-width:100%}}
+</style>
+</head>
+<body>
+
+<!-- ====== ENGLISH ====== -->
+<div class="lang-en">
+
+<header class="masthead">
+  <p class="kicker">Technology Analysis · July 2026</p>
+  <h1>Why Jac for TimeWeaver</h1>
+  <p class="dek">An honest, no-hype analysis: where Jac genuinely helps, where it doesn't, and where other stacks would be better.</p>
+  <div class="meta"><span>6 min read</span><span>Source: docs/prd/why-jac.md</span></div>
+</header>
+
+<div class="lang-bar">
+  <button onclick="toggleLang()" id="lang-btn">中文</button>
+</div>
+
+<div class="metrics">
+  <div class="metric"><div class="val">0</div><div class="lbl">Lines of DB infra code needed</div></div>
+  <div class="metric"><div class="val">4</div><div class="lbl">Core walkers — read, write, drill, route</div></div>
+  <div class="metric"><div class="val">1</div><div class="lbl">Node type (Entry) for entire domain</div></div>
+  <div class="metric"><div class="val">4h</div><div class="lbl">Hackathon time budget</div></div>
+</div>
+
+<!-- §1 -->
+<h2>1. What TimeWeaver Actually Needs</h2>
+
+<table>
+<tr><th>Requirement</th><th>Concrete Need</th></tr>
+<tr><td>Data persistence</td><td>Store multi-entity graph: memories, plans, cities, attractions, friends. Per-user isolated.</td></tr>
+<tr><td>AI agent</td><td>LLM for preference extraction, city matching, mock bookings, friend reasoning. ReAct tool calling.</td></tr>
+<tr><td>Frontend</td><td>3D board (Three.js), chat panel, sidebar. React components.</td></tr>
+<tr><td>State sync</td><td>Client triggers LLM → LLM updates graph → client re-renders. Streaming for thinking display.</td></tr>
+<tr><td>Business logic</td><td>Travel rules on edges, schedule propagation, plan→memory lifecycle.</td></tr>
+<tr><td>Time budget</td><td>4 hours. Cannot spend 2 hours on infrastructure.</td></tr>
+</table>
+
+<div class="highlight">
+  <p class="hl">Key point</p>
+  <p>TimeWeaver's domain <strong>IS</strong> a graph — places connected by routes, people connected to places, memories referencing plans. The data model and the product are the same shape.</p>
+</div>
+
+<!-- §2 -->
+<h2>2. Jac's Genuine Advantages</h2>
+
+<h3>2.1 Graph-Native Persistence — Zero Infrastructure Code</h3>
+
+<p><strong>In Python:</strong></p>
+<pre><code># models.py — ~80 lines
+class Entry(Base):
+    __tablename__ = "entries"
+    id = Column(UUID, primary_key=True)
+    user_id = Column(UUID, ForeignKey("users.id"))
+    kind = Column(String)
+    name = Column(String)
+    properties = Column(JSONB)
+
+class Edge(Base):
+    __tablename__ = "edges"
+    id = Column(UUID, primary_key=True)
+    from_id = Column(UUID, ForeignKey("entries.id"))
+    to_id = Column(UUID, ForeignKey("entries.id"))
+    edge_type = Column(String)
+    properties = Column(JSONB)
+# Plus: Alembic, sessions, pooling, N+1, ~200 lines total</code></pre>
+
+<p><strong>In Jac:</strong></p>
+<pre><code>node Entry { kind: str, name: str }
+edge LocatedAt { }
+edge Within { }
+edge Route { modes: list&lt;str&gt;, distance_km: float }
+// Persistence: 0 lines. Nodes under root, auto-persisted.</code></pre>
+
+<div class="highlight">
+  <p class="hl">Real savings</p>
+  <p>~200 lines of infrastructure → 0. Zero ongoing maintenance. No migrations. No N+1 bugs. Graph traversal reads like the domain.</p>
+</div>
+
+<div class="callout">
+  <p><strong>Caveat:</strong> Jac's graph persistence is a black box vs PostgreSQL. No <code>SELECT * FROM entries WHERE ...</code> for debugging. DX wins for hackathon; production needs observability.</p>
+</div>
+
+<h3>2.2 Walker Traversal — Domain Logic in the Graph</h3>
+
+<pre><code>// Python: rules hardcoded in booking_agent.py
+def get_travel_modes(origin, dest):
+    if origin == "Shanghai": return ["PLANE"]
+    if (origin, dest) in [("SF","LA")]: return ["PLANE","CAR"]
+
+// Jac: rule lives on the edge
+edge Route { modes: list&lt;str&gt;, distance_km: float }
+// Shanghai→SF: modes=["PLANE"]   SF→LA: modes=["PLANE","CAR"]
+
+walker booking_agent(city) {
+    route = --&gt;Route;
+    if "CAR" in route.modes { /* show rental car */ }
+}</code></pre>
+
+<div class="highlight">
+  <p class="hl">Real advantage</p>
+  <p>Adding Rome→Milan = one more Route edge. Zero code changes. The walker doesn't need to know about Italy.</p>
+</div>
+
+<h3>2.3 Plan → Memory Flip — One Field, Zero Migration</h3>
+
+<pre><code>// Python: SELECT + INSERT + DELETE + copy FKs + rebuild edges + transaction. ~40 lines.
+def flip_plan_to_memory(plan_id, user_id): ...
+
+// Jac: one field change.
+walker plan_to_memory(plan_node) {
+    plan_node.kind = "memory";  // That's it. Same node, same edges, same graph.
+}</code></pre>
+
+<div class="highlight">
+  <p class="hl">Demo "aha" moment</p>
+  <p>The judge sees a node change color and keep all its connections — no database migration happening. Visible, immediate, technically correct.</p>
+</div>
+
+<h3>2.4 <code>by llm</code> as Language Primitive</h3>
+
+<pre><code>obj CitySidebar { city_name: str, flights: list&lt;FlightOption&gt;, hotels: list&lt;HotelOption&gt; }
+result: CitySidebar = by llm(tools=[...]);
+// Type mismatch → compile error at `jac check`, before the demo starts.</code></pre>
+
+<div class="highlight">
+  <p class="hl">Real advantage</p>
+  <p>Compiler-enforced return types prevent the most common AI integration bug: LLM returns wrong shape → runtime crash. For a live demo, this matters.</p>
+</div>
+
+<div class="callout">
+  <p><strong>Caveat:</strong> <code>by llm</code> still calls an LLM. Type safety prevents structural errors, not semantic errors (flight price ¥99,999). Same prompt engineering effort.</p>
+</div>
+
+<h3>2.5 One Language, Full Stack</h3>
+
+<p>Python+React: OpenAPI schema, <code>fetch()</code>, <code>JSON.parse()</code>, type defs on both sides. Field rename = silent break.</p>
+<p>Jac: <code>sv import from .server { walker1 }</code> generates transparent RPC. <code>root spawn walker(args)</code> looks like a function call. Compiler checks types across the boundary.</p>
+
+<h3>2.6 Recursive Drill-Down — One Walker, N Levels</h3>
+
+<pre><code>walker enter_place(current_place) {
+    visit current_place;
+    children = --&gt;Within;
+    for child in children { spawn enter_place(child); }
+}
+// 4 levels deep = enter_place called 4 times. Same code.</code></pre>
+
+<!-- §3 -->
+<h2>3. Where Jac Doesn't Help</h2>
+
+<div class="cons"><h4>⚠️ The 3D Board</h4><p>Three.js is JavaScript. Jac removes the API bridge but doesn't make rendering easier.</p></div>
+<div class="cons"><h4>⚠️ The LLM's Intelligence</h4><p>Quality depends on prompt engineering and model. Jac doesn't make the LLM smarter.</p></div>
+<div class="cons"><h4>⚠️ Frontend Complexity</h4><p>Chat streaming, 3D board, state management — React complexity either way.</p></div>
+<div class="cons"><h4>⚠️ Ecosystem</h4><p>Python: pytest, LangChain, 10yr StackOverflow. Jac: <code>jac check</code>, <code>jac test</code>, <code>jac fmt</code>.</p></div>
+
+<div class="callout">
+  <p><strong>Production readiness:</strong> Any stack needs error handling, rate limiting, observability, CI/CD, secrets management. Jac doesn't eliminate these. Hackathon demo doesn't need them.</p>
+</div>
+
+<!-- §4 -->
+<h2>4. Comparison Matrix</h2>
+
+<table>
+<tr><th>Capability</th><th>Jac</th><th>Python + LangGraph</th><th>Next.js + Vercel AI</th></tr>
+<tr><td>Graph persistence</td><td style="color:#047857">✅ 0 lines</td><td style="color:#B91C1C">❌ ~200 lines</td><td style="color:#B91C1C">❌ Same</td></tr>
+<tr><td>Graph traversal</td><td style="color:#047857">✅ Native walker</td><td style="color:#B91C1C">❌ SQL/Cypher</td><td style="color:#B91C1C">❌ Same</td></tr>
+<tr><td>Plan→Memory flip</td><td style="color:#047857">✅ One field</td><td style="color:#B91C1C">❌ ~50 lines</td><td style="color:#B91C1C">❌ Same</td></tr>
+<tr><td>LLM + type safety</td><td style="color:#047857">✅ Compiler</td><td style="color:#B45309">⚠️ Runtime</td><td style="color:#B45309">⚠️ Runtime</td></tr>
+<tr><td>Full-stack types</td><td style="color:#047857">✅ Same language</td><td style="color:#B91C1C">❌ No shared</td><td style="color:#047857">✅ tRPC</td></tr>
+<tr><td>Rules on edges</td><td style="color:#047857">✅ On Route</td><td style="color:#B91C1C">❌ In files</td><td style="color:#B91C1C">❌ Same</td></tr>
+<tr><td>3D board</td><td style="color:#B45309">⚠️ Same JS</td><td style="color:#B45309">⚠️ Same</td><td style="color:#B45309">⚠️ Same</td></tr>
+<tr><td>LLM quality</td><td style="color:#B45309">⚠️ Same prompt</td><td style="color:#B45309">⚠️ Same</td><td style="color:#B45309">⚠️ Same</td></tr>
+<tr><td>Ecosystem</td><td style="color:#B91C1C">❌ Small</td><td style="color:#047857">✅ Massive</td><td style="color:#047857">✅ Massive</td></tr>
+<tr><td>4-hour hackathon</td><td style="color:#047857">✅ 0 infra</td><td style="color:#B91C1C">❌ ~2hr infra</td><td style="color:#B45309">⚠️ ~1hr</td></tr>
+</table>
+
+<!-- §5 -->
+<h2>5. Conclusion</h2>
+
+<div class="pros"><h4>✅ Jac is right for TimeWeaver</h4><p>The domain IS a graph. 4-hour budget. Demo WOW moments depend on graph traversal. <code>by llm</code> compiler safety prevents crashes.</p></div>
+<div class="cons"><h4>❌ Jac is NOT right if</h4><p>You need Python AI ecosystem. Production observability. Team knows Python+React but not Jac. App isn't graph-shaped. >4 hours.</p></div>
+
+<div class="highlight">
+  <p class="hl">Bottom line</p>
+  <p>TimeWeaver's domain (places, people, plans, memories — connected by relationships) maps directly to Jac's Object Spatial Programming. <strong>The graph IS the app.</strong> In any other stack, you'd build the graph layer from scratch.</p>
+  <p style="margin-top:8px">Jac doesn't make the LLM smarter or the 3D board easier. <strong>It wins in the layer between the LLM and the UI</strong> — where data needs to be structured, related, persisted, and traversed. For TimeWeaver, that layer is the entire product.</p>
+</div>
+
+<footer style="display:flex;gap:20px;align-items:center">
+  <span>Generated by spec-to-demo</span>
+  <span style="margin-left:auto;display:flex;gap:12px">
+    <a href="why-jac-doc.html" style="color:var(--signal);text-decoration:none">📋 Doc version</a>
+    <a href="timeweaver-ui-3d-mockup.html" style="color:var(--signal);text-decoration:none">🎮 Back to App</a>
+  </span>
+</footer>
+
+</div>
+<!-- END .lang-en -->
+
+<!-- ====== CHINESE (placeholder) ====== -->
+<div class="lang-zh" style="display:none">
+
+<header class="masthead">
+  <p class="kicker">技术分析 · 2026年7月</p>
+  <h1>为什么 TimeWeaver 选择 Jac</h1>
+  <p class="dek">一份诚实的、不吹不黑的技术分析。</p>
+  <div class="meta"><span>6 分钟阅读</span><span>来源: docs/prd/why-jac.md</span></div>
+</header>
+
+<div class="lang-bar">
+  <button onclick="toggleLang()" id="lang-btn-zh">English</button>
+</div>
+
+<div class="callout">
+  <p>本文档暂未翻译为中文。请切换到 English 阅读原文。Switch to English to read the original analysis.</p>
+</div>
+
+<footer><span>Generated by spec-to-demo</span></footer>
+
+</div>
+<!-- END .lang-zh -->
+
+<script>
+let lang='en';
+function toggleLang(){
+  lang=lang==='en'?'zh':'en';
+  document.querySelectorAll('.lang-en').forEach(e=>e.style.display=lang==='en'?'':'none');
+  document.querySelectorAll('.lang-zh').forEach(e=>e.style.display=lang==='zh'?'':'none');
+  const btn=document.getElementById('lang-btn');
+  const btnZh=document.getElementById('lang-btn-zh');
+  if(btn)btn.textContent=lang==='en'?'中文':'English';
+  if(btnZh)btnZh.textContent=lang==='en'?'中文':'English';
+  localStorage.setItem('spec-demo-lang',lang);
+}
+(function(){const s=localStorage.getItem('spec-demo-lang');if(s&&s!=='en'){lang='en';toggleLang();}})();
+</script>
+
+</body>
+</html>

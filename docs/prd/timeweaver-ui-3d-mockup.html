@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TimeWeaver — The Journey Board</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #1a1a2e; overflow: hidden; font-family: 'Segoe UI', system-ui, sans-serif; }
+  #container { width: 100vw; height: 100vh; position: relative; }
+  canvas { display: block; }
+
+  #hud { position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; z-index: 10; }
+  #top-bar { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; color: #fff; }
+  #logo { font-size: 22px; font-weight: 700; letter-spacing: 0.5px; color: #e8d5b7; }
+  #logo span { color: #c9a96e; }
+  #breadcrumb { display: flex; gap: 8px; font-size: 13px; color: #888; align-items: center; }
+  #breadcrumb .current { color: #c9a96e; }
+  #breadcrumb .back-btn {
+    pointer-events: all; color: #888; cursor: pointer; padding: 4px 10px;
+    border: 1px solid rgba(200,180,140,0.3); border-radius: 6px; font-size: 12px;
+    transition: all 0.2s; display: none;
+  }
+  #breadcrumb .back-btn:hover { color: #e8d5b7; border-color: #c9a96e; }
+  #nav-links { display: flex; gap: 12px; align-items: center; margin-right: 16px; }
+  #nav-links a {
+    pointer-events: all; color: #888; text-decoration: none; font-size: 12px;
+    padding: 4px 12px; border: 1px solid rgba(200,180,140,0.25); border-radius: 6px;
+    transition: all 0.2s; letter-spacing: 0.3px;
+  }
+  #nav-links a:hover { color: #e8d5b7; border-color: #c9a96e; background: rgba(200,180,140,0.08); }
+
+  #memory-tags {
+    position: absolute; top: 80px; left: 20px;
+    display: flex; flex-direction: column; gap: 6px; pointer-events: all;
+  }
+  .memory-tag {
+    background: rgba(100,60,140,0.7); color: #e0d0f0; padding: 6px 12px;
+    border-radius: 18px; font-size: 12px; border: 1px solid rgba(160,120,220,0.4);
+    cursor: pointer; backdrop-filter: blur(5px);
+  }
+
+  /* Left chat panel */
+  #chat-panel {
+    position: absolute; left: 20px; top: 160px; bottom: 80px; width: 280px;
+    pointer-events: all; display: flex; flex-direction: column;
+    background: rgba(15,15,30,0.85); border: 1px solid rgba(200,180,140,0.15);
+    border-radius: 14px; backdrop-filter: blur(10px); overflow: hidden;
+  }
+  #chat-messages {
+    flex: 1; overflow-y: auto; padding: 12px;
+    scrollbar-width: thin; scrollbar-color: rgba(200,180,140,0.2) transparent;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  #chat-messages::-webkit-scrollbar { width: 3px; }
+  #chat-messages::-webkit-scrollbar-thumb { background: rgba(200,180,140,0.2); border-radius: 2px; }
+  .chat-msg {
+    padding: 8px 12px; border-radius: 10px; font-size: 12px; line-height: 1.4;
+    animation: fadeIn 0.3s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .chat-msg.ai { background: rgba(100,60,160,0.3); color: #c8c; align-self: flex-start; border-bottom-left-radius: 2px; }
+  .chat-msg.system { background: rgba(60,100,160,0.3); color: #8ac; align-self: flex-start; border-bottom-left-radius: 2px; font-size: 11px; }
+  .chat-msg.user { background: rgba(200,180,140,0.15); color: #e8d5b7; align-self: flex-end; border-bottom-right-radius: 2px; }
+  .chat-msg .time { font-size: 9px; color: #666; margin-top: 2px; }
+  #chat-input-row {
+    display: flex; border-top: 1px solid rgba(200,180,140,0.1); padding: 8px;
+  }
+  #chat-input-row input {
+    flex: 1; background: transparent; border: none; color: #e8d5b7;
+    padding: 8px; font-size: 13px; outline: none;
+  }
+  #chat-input-row input::placeholder { color: #555; }
+  #chat-input-row button {
+    background: transparent; border: none; color: #c9a96e; cursor: pointer;
+    font-size: 16px; padding: 4px 8px;
+  }
+
+  /* City cards */
+  #cards-panel {
+    position: absolute; right: 20px; top: 80px; bottom: 40px;
+    display: flex; flex-direction: column; gap: 8px; pointer-events: all;
+    max-height: calc(100vh - 130px); overflow-y: auto; padding-right: 4px;
+    scrollbar-width: thin; scrollbar-color: rgba(200,180,140,0.3) transparent;
+  }
+  #cards-panel::-webkit-scrollbar { width: 4px; }
+  #cards-panel::-webkit-scrollbar-thumb { background: rgba(200,180,140,0.3); border-radius: 2px; }
+  #cards-panel h3 { color: #c9a96e; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; }
+  .city-card {
+    background: rgba(20,20,40,0.85); border: 1px solid rgba(200,180,140,0.15);
+    border-radius: 10px; padding: 10px 14px; width: 190px; color: #e8d5b7;
+    cursor: pointer; backdrop-filter: blur(10px); transition: all 0.2s;
+  }
+  .city-card:hover { border-color: #c9a96e; transform: translateX(-2px); }
+  .city-card.selected { border-color: #c9a96e; background: rgba(200,180,140,0.1); }
+  .city-card .name { font-size: 14px; font-weight: 600; }
+  .city-card .match { font-size: 10px; margin-top: 3px; }
+  .city-card .match .stars { color: #f0c040; }
+
+  /* Booking Panel */
+  #booking-overlay {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none; z-index: 20;
+    display: none; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+  }
+  #booking-overlay.active { display: flex; pointer-events: all; }
+
+  #booking-panel {
+    background: rgba(20,20,40,0.95); border: 1px solid rgba(200,180,140,0.3);
+    border-radius: 20px; padding: 28px; width: 640px; max-height: 80vh;
+    overflow-y: auto; color: #e8d5b7;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+  #booking-panel h2 { font-size: 22px; margin-bottom: 4px; }
+  #booking-panel .subtitle { color: #888; font-size: 13px; margin-bottom: 20px; }
+
+  .booking-section { margin-bottom: 20px; }
+  .booking-section h4 {
+    font-size: 13px; color: #aaa; text-transform: uppercase;
+    letter-spacing: 1px; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;
+  }
+  .booking-section h4 .icon { font-size: 18px; }
+
+  .option-row { display: flex; gap: 10px; }
+  .option-card {
+    flex: 1; background: rgba(30,30,50,0.8); border: 1px solid rgba(200,180,140,0.15);
+    border-radius: 10px; padding: 12px; cursor: pointer; transition: all 0.2s;
+    font-size: 13px;
+  }
+  .option-card:hover { border-color: rgba(200,180,140,0.4); background: rgba(40,40,60,0.9); }
+  .option-card.selected { border-color: #c9a96e !important; background: rgba(200,180,140,0.12) !important; }
+  .option-card .opt-name { font-weight: 600; font-size: 13px; margin-bottom: 2px; }
+  .option-card .opt-detail { color: #888; font-size: 11px; }
+  .option-card .opt-price { color: #c9a96e; font-size: 12px; font-weight: 600; margin-top: 4px; }
+  .option-card .opt-tag {
+    display: inline-block; font-size: 9px; padding: 2px 6px; border-radius: 6px;
+    background: rgba(60,140,80,0.3); color: #8c8; margin-top: 3px;
+  }
+  .option-card .opt-tag.ai { background: rgba(140,60,200,0.3); color: #c8f; }
+
+  #booking-actions { display: flex; gap: 12px; margin-top: 24px; justify-content: flex-end; }
+  #booking-actions button {
+    padding: 10px 24px; border-radius: 10px; border: none; cursor: pointer;
+    font-size: 14px; font-weight: 600; transition: all 0.2s;
+  }
+  #btn-cancel { background: rgba(255,255,255,0.1); color: #888; }
+  #btn-cancel:hover { background: rgba(255,255,255,0.2); color: #fff; }
+  #btn-book {
+    background: linear-gradient(135deg, #c9a96e, #a08040); color: #1a1a2e;
+    box-shadow: 0 4px 20px rgba(200,180,140,0.3);
+  }
+  #btn-book:hover { box-shadow: 0 6px 28px rgba(200,180,140,0.5); transform: translateY(-1px); }
+
+  #status-bar {
+    position: absolute; bottom: 0; left: 0; right: 0; padding: 6px 20px;
+    background: rgba(0,0,0,0.5); display: flex; justify-content: space-between;
+    color: #666; font-size: 11px;
+  }
+  #status-msg { color: #c9a96e; }
+
+  #toast {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    pointer-events: none; color: #fff; font-size: 20px; font-weight: 600;
+    text-shadow: 0 0 30px rgba(201,169,110,0.8); opacity: 0; transition: opacity 0.4s;
+    text-align: center; z-index: 30;
+  }
+  #toast.show { opacity: 1; }
+
+  #llm-thinking {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    pointer-events: none; display: none; flex-direction: column; align-items: center; gap: 12px; z-index: 25;
+  }
+  #llm-thinking .spinner { width: 36px; height: 36px; border: 3px solid rgba(200,180,140,0.2); border-top-color: #c9a96e; border-radius: 50%; animation: spin 0.8s linear infinite; }
+  #llm-thinking .text { color: #888; font-size: 13px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<div id="container"></div>
+
+<div id="hud">
+  <div id="top-bar">
+    <div id="logo">Time<span>Weaver</span></div>
+    <div style="display:flex;align-items:center;gap:16px;">
+      <div id="nav-links">
+        <a href="why-jac-doc.html" target="_blank" title="Why Jac — Tech Analysis">📋 Why Jac?</a>
+      </div>
+      <div id="breadcrumb">
+        <span class="back-btn" id="back-btn">← Back to World</span>
+        <span class="current" id="level-label">🌍 WORLD BOARD</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="memory-tags">
+    <div class="memory-tag">🧠 你: 系统设计思维</div>
+    <div class="memory-tag">⚡ 你: 3D可视化 + 轻框架</div>
+    <div class="memory-tag">☕ 你: 咖啡馆远程办公</div>
+  </div>
+
+  <div id="chat-panel">
+    <div id="chat-tabs" style="display:flex;border-bottom:1px solid rgba(200,180,140,0.15)">
+      <button class="chat-tab active" data-tab="chat" style="flex:1;padding:10px;background:transparent;border:none;color:#c9a96e;font-size:13px;cursor:pointer;border-bottom:2px solid #c9a96e">💬 Chat</button>
+      <button class="chat-tab" data-tab="diary" style="flex:1;padding:10px;background:transparent;border:none;color:#666;font-size:13px;cursor:pointer;border-bottom:2px solid transparent" id="diary-tab-btn">📖 Diary</button>
+    </div>
+    <div id="chat-messages">
+      <div class="chat-msg system"><strong>🧠 TimeWeaver</strong><br>你的 2 篇旅行日记 + 3 场 Hackathon 记忆已加载。<br>LLM 提取了你的偏好：系统设计思维、3D可视化、轻框架执念、咖啡馆远程办公。<br><br>🔍 搜索 Graph 中…找到匹配用户 <strong>李薇 @VitaWei</strong>——她也爱步行城市、咖啡文化、建筑设计。她的 SF 日记与你的偏好高度重合。<br><br>点击城市开始规划 ↓</div>
+    </div>
+    <div id="diary-panel" style="display:none;flex:1;overflow-y:auto;padding:12px;flex-direction:column;gap:10px;scrollbar-width:thin;scrollbar-color:rgba(200,180,140,0.2) transparent">
+      <div style="color:#c9a96e;font-size:12px;font-weight:600;margin-bottom:4px">📖 你的记忆图谱</div>
+      <div style="font-size:10px;color:#666;margin-bottom:2px">🧠 LLM 已分析 · 点击查看完整日记</div>
+
+      <div style="color:#88bbee;font-size:10px;font-weight:600;margin:8px 0 4px;letter-spacing:1px">🧑‍💻 你的旅行</div>
+      <a href="http://174.160.97.217:8098/diary-me-beijing.html" target="_blank" style="text-decoration:none">
+        <div class="diary-entry" style="background:rgba(30,30,50,0.6);border-radius:10px;padding:10px;border:1px solid rgba(100,150,220,0.2);cursor:pointer;margin-bottom:6px;transition:all 0.2s" onmouseover="this.style.borderColor='#88bbee'" onmouseout="this.style.borderColor='rgba(100,150,220,0.2)'">
+          <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:600;font-size:13px;color:#e8d5b7">🏯 北京 · 出差+旅行</span><span style="font-size:10px;color:#666">Sep 2024 · 4 days</span></div>
+          <div style="font-size:11px;color:#888;margin-top:3px">798艺术区写代码 → 胡同迷路 → 望京SOHO共享办公 → 精酿酒吧聊K8s</div>
+          <div style="margin-top:4px;display:flex;gap:3px;flex-wrap:wrap"><span style="font-size:8px;padding:2px 5px;border-radius:4px;background:rgba(68,136,204,0.2);color:#88bbee">#remoteWork</span><span style="font-size:8px;padding:2px 5px;border-radius:4px;background:rgba(68,136,204,0.2);color:#88bbee">#建筑</span><span style="font-size:8px;padding:2px 5px;border-radius:4px;background:rgba(68,136,204,0.2);color:#88bbee">#胡同</span></div>
+        </div>
+      </a>
+      <a href="http://174.160.97.217:8098/diary-me-tokyo.html" target="_blank" style="text-decoration:none">
+        <div class="diary-entry" style="background:rgba(30,30,50,0.6);border-radius:10px;padding:10px;border:1px solid rgba(220,100,100,0.2);cursor:pointer;margin-bottom:6px;transition:all 0.2s" onmouseover="this.style.borderColor='#ee7777'" onmouseout="this.style.borderColor='rgba(220,100,100,0.2)'">
+          <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:600;font-size:13px;color:#e8d5b7">🗼 东京 · 朝圣+探索</span><span style="font-size:10px;color:#666">Mar 2025 · 5 days</span></div>
+          <div style="font-size:11px;color:#888;margin-top:3px">秋叶原买Arduino → 涩谷研究交通系统 → 钱汤咖啡写代码 → 系统设计UX</div>
+          <div style="margin-top:4px;display:flex;gap:3px;flex-wrap:wrap"><span style="font-size:8px;padding:2px 5px;border-radius:4px;background:rgba(204,68,68,0.2);color:#ee8888">#系统设计</span><span style="font-size:8px;padding:2px 5px;border-radius:4px;background:rgba(204,68,68,0.2);color:#ee8888">#电子零件</span><span style="font-size:8px;padding:2px 5px;border-radius:4px;background:rgba(204,68,68,0.2);color:#ee8888">#铁路迷</span></div>
+        </div>
+      </a>
+
+      <div style="color:#bb77ff;font-size:10px;font-weight:600;margin:8px 0 4px;letter-spacing:1px">⚡ 你的 Hackathon</div>
+      <a href="http://174.160.97.217:8098/diary-me-hackathon.html" target="_blank" style="text-decoration:none">
+        <div class="diary-entry" style="background:rgba(30,30,50,0.6);border-radius:10px;padding:10px;border:1px solid rgba(153,68,255,0.3);cursor:pointer;margin-bottom:6px;transition:all 0.2s" onmouseover="this.style.borderColor='#bb77ff'" onmouseout="this.style.borderColor='rgba(153,68,255,0.3)'">
+          <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:600;font-size:13px;color:#e8d5b7">⚡ 3场 Hackathon</span><span style="font-size:10px;color:#666">2024-2026</span></div>
+          <div style="font-size:11px;color:#888;margin-top:3px">ETHGlobal 3D可视化🏆 + HackShanghai AI助手 Top10 + JacHackathon 现在</div>
+          <div style="margin-top:4px;display:flex;gap:3px;flex-wrap:wrap"><span style="font-size:8px;padding:2px 5px;border-radius:4px;background:rgba(153,68,255,0.2);color:#bb88ff">#3D可视化</span><span style="font-size:8px;padding:2px 5px;border-radius:4px;background:rgba(153,68,255,0.2);color:#bb88ff">#轻框架</span><span style="font-size:8px;padding:2px 5px;border-radius:4px;background:rgba(153,68,255,0.2);color:#bb88ff">#通宵coding</span></div>
+        </div>
+      </a>
+
+      <div style="color:#ff8888;font-size:10px;font-weight:600;margin:8px 0 4px;letter-spacing:1px">🔗 Graph 匹配: 李薇 @VitaWei</div>
+      <a href="http://174.160.97.217:8098/diary-liwei-sf.html" target="_blank" style="text-decoration:none">
+        <div class="diary-entry" style="background:rgba(30,30,50,0.6);border-radius:10px;padding:10px;border:1px solid rgba(255,107,107,0.3);cursor:pointer;margin-bottom:6px;transition:all 0.2s" onmouseover="this.style.borderColor='#ff8888'" onmouseout="this.style.borderColor='rgba(255,107,107,0.3)'">
+          <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:600;font-size:13px;color:#e8d5b7">🌉 李薇的旧金山日记 ⭐ NEW</span><span style="font-size:10px;color:#666">Apr 2025 · 6 days</span></div>
+          <div style="font-size:11px;color:#888;margin-top:3px">金门大桥 → Japantown omakase → Sightglass咖啡 → Sausalito → Twin Peaks夜景</div>
+          <div style="margin-top:4px;display:flex;gap:3px;flex-wrap:wrap"><span style="font-size:8px;padding:2px 5px;border-radius:4px;background:rgba(255,107,107,0.2);color:#ff8888">#步行城市</span><span style="font-size:8px;padding:2px 5px;border-radius:4px;background:rgba(255,107,107,0.2);color:#ff8888">#咖啡密度</span><span style="font-size:8px;padding:2px 5px;border-radius:4px;background:rgba(255,107,107,0.2);color:#ff8888">#建筑</span><span style="font-size:8px;padding:2px 5px;border-radius:4px;background:rgba(68,136,204,0.3);color:#88bbee">+ 与你82%匹配</span></div>
+        </div>
+      </a>
+    </div>
+    <div id="chat-input-row">
+      <input type="text" id="chat-field" placeholder="Ask anything... (e.g. find me hotels in SF)">
+      <button id="chat-send-btn">↑</button>
+    </div>
+  </div>
+
+  <div id="cards-panel">
+    <h3>DESTINATIONS</h3>
+    <div class="city-card" data-city="nyc"><div class="name"><span style="color:#666;font-size:10px">[1]</span> 🗽 New York</div><div class="match"><span class="stars">★★☆</span> walkable</div></div>
+    <div class="city-card" data-city="sf"><div class="name"><span style="color:#666;font-size:10px">[2]</span> 🌉 San Francisco</div><div class="match"><span class="stars">★★★</span> walkable</div></div>
+    <div class="city-card" data-city="la"><div class="name"><span style="color:#666;font-size:10px">[3]</span> 🌴 Los Angeles</div><div class="match"><span class="stars">★☆☆</span> car-city</div></div>
+    <div class="city-card" data-city="paris"><div class="name"><span style="color:#666;font-size:10px">[4]</span> 🗼 Paris</div><div class="match"><span class="stars">★★★</span> walkable</div></div>
+    <div class="city-card" data-city="rome"><div class="name"><span style="color:#666;font-size:10px">[5]</span> 🏛 Rome</div><div class="match"><span class="stars">★★☆</span> walkable</div></div>
+  </div>
+
+  <div id="toast"></div>
+  <div id="llm-thinking">
+    <div class="spinner"></div>
+    <div class="text">DeepSeek is searching for the best options...</div>
+  </div>
+
+  <div id="status-bar">
+    <span>🏠 Shanghai (Home)</span>
+    <span id="status-msg">Click a city to plan your trip | Left=Rotate Right=Pan Scroll=Zoom | 1-5 Keys</span>
+    <span>🟢 DeepSeek v4 Pro</span>
+  </div>
+</div>
+
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+// ---- State ----
+let currentLevel = 'world';
+let isAnimating = false;
+const cityBoards = {};
+
+// ---- Scene ----
+const container = document.getElementById('container');
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0x1a1a2e, 50, 150);
+scene.background = new THREE.Color(0x1a1a2e);
+
+const camera = new THREE.PerspectiveCamera(50, container.clientWidth / container.clientHeight, 0.5, 300);
+camera.position.set(18, 22, 26);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(container.clientWidth, container.clientHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+container.appendChild(renderer.domElement);
+
+const labelRenderer = new CSS2DRenderer();
+labelRenderer.setSize(container.clientWidth, container.clientHeight);
+labelRenderer.domElement.style.position = 'absolute';
+labelRenderer.domElement.style.top = '0px';
+labelRenderer.domElement.style.pointerEvents = 'none';
+document.body.appendChild(labelRenderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 0.5, 0);
+controls.enableDamping = true; controls.dampingFactor = 0.08;
+controls.maxPolarAngle = Math.PI / 2.1;
+controls.minDistance = 3; controls.maxDistance = 60;
+controls.enablePan = true; controls.screenSpacePanning = true;
+controls.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.PAN, RIGHT: THREE.MOUSE.PAN };
+controls.update();
+
+// ---- Lighting ----
+scene.add(new THREE.AmbientLight(0x334466, 1.8));
+const sun = new THREE.DirectionalLight(0xffeedd, 5);
+sun.position.set(30, 35, 15); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.near = 0.5; sun.shadow.camera.far = 150;
+sun.shadow.camera.left = -35; sun.shadow.camera.right = 35;
+sun.shadow.camera.top = 35; sun.shadow.camera.bottom = -35;
+scene.add(sun);
+scene.add(new THREE.DirectionalLight(0x8899cc, 1.5)).position.set(-15, 8, -15);
+
+// ---- Ocean + Board ----
+const ocean = new THREE.Mesh(new THREE.PlaneGeometry(70, 50), new THREE.MeshStandardMaterial({ color: 0x162544, roughness: 0.55, metalness: 0.35 }));
+ocean.rotation.x = -Math.PI / 2; ocean.position.y = -0.3; ocean.receiveShadow = true;
+scene.add(ocean);
+
+const gridHelper = new THREE.PolarGridHelper(28, 40, 36, 80, 0x334466, 0x223355);
+gridHelper.position.y = -0.28; scene.add(gridHelper);
+
+const board = new THREE.Mesh(new THREE.CylinderGeometry(18, 18.5, 0.3, 64), new THREE.MeshStandardMaterial({ color: 0x2a2840, roughness: 0.4, metalness: 0.2 }));
+board.position.y = -0.45; board.receiveShadow = true; board.name = 'worldBoard';
+scene.add(board);
+
+const rim = new THREE.Mesh(new THREE.TorusGeometry(18.25, 0.2, 16, 96), new THREE.MeshStandardMaterial({ color: 0xc9a96e, roughness: 0.3, metalness: 0.7, emissive: 0x332200, emissiveIntensity: 0.3 }));
+rim.rotation.x = -Math.PI / 2; rim.position.y = -0.29; rim.name = 'worldRim';
+scene.add(rim);
+
+// ---- City positions ----
+const cityPositions = {
+  shanghai: { x: 0, z: 3.5, name: 'Shanghai' },
+  nyc: { x: -10, z: 6, name: 'New York' },
+  sf: { x: -12, z: -2, name: 'San Francisco' },
+  la: { x: -5, z: 8, name: 'Los Angeles' },
+  paris: { x: 10, z: -5, name: 'Paris' },
+  rome: { x: 7, z: -7, name: 'Rome' },
+};
+
+// ---- Region zones ----
+function createRegionZone(label, x, z, color) {
+  const group = new THREE.Group();
+  group.name = 'regionGroup';
+  const plate = new THREE.Mesh(new THREE.CylinderGeometry(5.5, 5.6, 0.12, 32), new THREE.MeshStandardMaterial({ color, roughness: 0.3, metalness: 0.3, emissive: color, emissiveIntensity: 0.12 }));
+  plate.position.y = -0.2; plate.receiveShadow = true; group.add(plate);
+  const div = document.createElement('div');
+  div.textContent = label; div.style.cssText = 'color:#e8d5b7;font-size:16px;font-weight:700;letter-spacing:3px;text-shadow:0 0 20px rgba(200,180,140,0.5)';
+  const obj = new CSS2DObject(div); obj.position.set(0, 1.5, 0); group.add(obj);
+  group.position.set(x, -0.25, z);
+  return group;
+}
+scene.add(createRegionZone('UNITED STATES', -8, 4, 0x2a3a5c));
+scene.add(createRegionZone('EUROPE', 8.5, -6, 0x3a2a4c));
+
+// ---- Landmarks ----
+const landmarks = {};
+function createLandmark(id, name, x, z, color, type) {
+  const group = new THREE.Group();
+  const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.25, metalness: 0.4 });
+  if (type === 'tower') {
+    const towerBody = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.3, 1.8, 8), mat); towerBody.position.y = 0.4; group.add(towerBody);
+    const towerSpire = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.6, 8), mat); towerSpire.position.y = 1.3; group.add(towerSpire);
+  } else if (type === 'gate') {
+    [-0.3, 0.3].forEach(px => { const p = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.6, 0.12), mat); p.position.set(px, 0.3, 0); p.castShadow = true; group.add(p); });
+    const b = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.1, 0.12), mat); b.position.y = 1.1; group.add(b);
+  } else if (type === 'palm') {
+    const palmTrunk = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.1, 1.4, 8), mat); palmTrunk.position.y = 0.2; group.add(palmTrunk);
+    const palmFronds = new THREE.Mesh(new THREE.ConeGeometry(0.35, 0.5, 8), mat); palmFronds.position.y = 0.9; group.add(palmFronds);
+  } else if (type === 'arch') {
+    const a = new THREE.Mesh(new THREE.TorusGeometry(0.35, 0.1, 8, 16, Math.PI), mat);
+    a.rotation.z = Math.PI; a.position.y = 0.3; group.add(a);
+    [-0.35, 0.35].forEach(px => { const p = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.7, 0.12), mat); p.position.set(px, 0.3, 0); group.add(p); });
+  }
+  const lmBase = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.4, 0.12, 16), new THREE.MeshStandardMaterial({ color: 0x444466, roughness: 0.5, metalness: 0.5 }));
+  lmBase.position.y = -0.05; group.add(lmBase);
+  const ld = document.createElement('div'); ld.textContent = name; ld.style.cssText = 'color:#ddd;font-size:11px;font-weight:500';
+  const ldObj = new CSS2DObject(ld); ldObj.position.set(0, 1.6, 0); group.add(ldObj);
+  const sd = document.createElement('div'); sd.style.cssText = 'color:#f0c040;font-size:14px';
+  sd.textContent = id === 'la' ? '★☆☆' : (id === 'nyc' || id === 'rome') ? '★★☆' : '★★★';
+  const sdObj = new CSS2DObject(sd); sdObj.position.set(0, 1.9, 0); group.add(sdObj);
+  group.position.set(x, -0.1, z);
+  group.userData = { id, name, isLandmark: true };
+  scene.add(group);
+  landmarks[id] = group;
+}
+createLandmark('nyc', 'New York', -10, 6, 0x8899aa, 'tower');
+createLandmark('sf', 'San Francisco', -12, -2, 0xdd7766, 'gate');
+createLandmark('la', 'Los Angeles', -5, 8, 0x88cc88, 'palm');
+createLandmark('paris', 'Paris', 10, -5, 0x7799cc, 'tower');
+createLandmark('rome', 'Rome', 7, -7, 0xcc9966, 'arch');
+
+// ---- Shanghai ----
+const shGroup = new THREE.Group();
+shGroup.add(new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.32, 1, 8), new THREE.MeshStandardMaterial({ color: 0xcc8866, roughness: 0.3, metalness: 0.5 }))).position.y = 0.45;
+[0.9, 1.25].forEach(y => shGroup.add(new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 12), new THREE.MeshStandardMaterial({ color: 0xffaa44, roughness: 0.2, metalness: 0.4, emissive: 0xff6600, emissiveIntensity: 0.7 }))).position.y = y);
+shGroup.add(new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.55, 0.1, 24), new THREE.MeshStandardMaterial({ color: 0xddaa44, roughness: 0.2, metalness: 0.8, emissive: 0x332200, emissiveIntensity: 0.5 }))).position.y = -0.05;
+const shL = document.createElement('div'); shL.textContent = '🏠 Shanghai'; shL.style.cssText = 'color:#ffcc66;font-size:15px;font-weight:700';
+shGroup.add(new CSS2DObject(shL)).position.set(0, 1.9, 0);
+shGroup.position.set(0, -0.1, 3.5);
+shGroup.userData = { id: 'shanghai', name: 'Shanghai', isHome: true };
+scene.add(shGroup);
+
+// ---- Route lines ----
+const routeEdges = [
+  { from: 'shanghai', to: 'sf', modes: ['plane'] },
+  { from: 'shanghai', to: 'la', modes: ['plane'] },
+  { from: 'shanghai', to: 'nyc', modes: ['plane'] },
+  { from: 'shanghai', to: 'paris', modes: ['plane'] },
+  { from: 'shanghai', to: 'rome', modes: ['plane'] },
+  { from: 'sf', to: 'la', modes: ['plane', 'car'] },
+  { from: 'paris', to: 'rome', modes: ['plane', 'car', 'train'] },
+];
+const routeLines = [];
+routeEdges.forEach(({ from, to, modes }) => {
+  const fp = cityPositions[from], tp = cityPositions[to];
+  const curve = new THREE.QuadraticBezierCurve3(new THREE.Vector3(fp.x, 0.05, fp.z), new THREE.Vector3((fp.x+tp.x)/2, 0.8, (fp.z+tp.z)/2), new THREE.Vector3(tp.x, 0.05, tp.z));
+  const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(60)), new THREE.LineBasicMaterial({ color: modes.includes('car') ? 0x88cc66 : 0x4466aa, transparent: true, opacity: 0.35 }));
+  scene.add(line); routeLines.push(line);
+  // Transport icons
+  const icons = [];
+  if (modes.includes('plane')) icons.push('✈️');
+  if (modes.includes('car')) icons.push('🚗');
+  if (modes.includes('train')) icons.push('🚄');
+  icons.forEach((icon, idx) => {
+    const div = document.createElement('div'); div.textContent = icon; div.style.fontSize = '16px';
+    const obj = new CSS2DObject(div); obj.position.copy(curve.getPoint(0.5 + idx * 0.1)); obj.position.y += 0.3;
+    scene.add(obj);
+  });
+});
+
+// ---- Vehicles ----
+function makePlane() {
+  const g = new THREE.Group();
+  const b = new THREE.Mesh(new THREE.CapsuleGeometry(0.12, 0.5, 4, 8), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.2, metalness: 0.3 }));
+  b.rotation.x = Math.PI/2; g.add(b);
+  g.add(new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.03, 0.18), new THREE.MeshStandardMaterial({ color: 0xddd, roughness: 0.2 })));
+  const t = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.15, 0.03), new THREE.MeshStandardMaterial({ color: 0x3366cc, roughness: 0.3 }));
+  t.position.set(0, 0.08, -0.22); g.add(t);
+  g.visible = false; g.userData = { type: 'plane' }; scene.add(g); return g;
+}
+function makeCar() {
+  const g = new THREE.Group();
+  const b = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.12, 0.55), new THREE.MeshStandardMaterial({ color: 0xcc3333, roughness: 0.2, metalness: 0.5 }));
+  b.position.y = 0.08; g.add(b);
+  const c = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.1, 0.25), new THREE.MeshStandardMaterial({ color: 0x222233, roughness: 0.2, metalness: 0.6, transparent: true, opacity: 0.6 }));
+  c.position.set(0, 0.16, -0.05); g.add(c);
+  for (let fx=-1; fx<=1; fx+=2) for (let fz=-1; fz<=1; fz+=2) { const w = new THREE.Mesh(new THREE.TorusGeometry(0.06,0.03,8,8), new THREE.MeshStandardMaterial({color:0x111})); w.position.set(fx*0.13,0.02,fz*0.18); g.add(w); }
+  g.visible = false; g.userData = { type: 'car' }; scene.add(g); return g;
+}
+const plane1 = makePlane(), plane2 = makePlane(), car1 = makeCar();
+
+// ---- Travel animation ----
+let travelAnim = null;
+function getTravelCurve(fromId, toId, mode) {
+  const fp = cityPositions[fromId], tp = cityPositions[toId];
+  return new THREE.QuadraticBezierCurve3(new THREE.Vector3(fp.x, 0.3, fp.z), new THREE.Vector3((fp.x+tp.x)/2, mode==='plane'?4.5:1.2, (fp.z+tp.z)/2), new THREE.Vector3(tp.x, 0.05, tp.z));
+}
+async function startTravelToCity(cityId, mode) {
+  if (isAnimating) return;
+  const cityName = cityPositions[cityId].name;
+  const emoji = mode === 'plane' ? '✈️' : '🚗';
+  let vehicle = mode === 'plane' ? ([plane1,plane2].find(v=>!v.visible)||plane1) : car1;
+  vehicle.visible = true; vehicle.userData = { from: 'shanghai', to: cityId, mode };
+  vehicle.lookAt(new THREE.Vector3(cityPositions[cityId].x, 0.3, cityPositions[cityId].z));
+  isAnimating = true;
+  document.getElementById('status-msg').textContent = `${emoji} Traveling to ${cityName}...`;
+  showToast(`${emoji} Heading to ${cityName}...`);
+  addChatMessage('system', `${emoji} <strong>Travel:</strong> Departing Shanghai → ${cityName}`);
+  travelAnim = { vehicle, curve: getTravelCurve('shanghai', cityId, mode), t: 0, speed: 0.35, mode, cityId, cityName, emoji };
+}
+function updateTravelAnim(dt) {
+  if (!travelAnim) return;
+  const a = travelAnim; a.t += a.speed * dt;
+  if (a.t >= 1) {
+    const tp = cityPositions[a.cityId]; a.vehicle.position.set(tp.x, -0.05, tp.z);
+    isAnimating = false; document.getElementById('status-msg').textContent = `📍 Arrived in ${a.cityName}!`;
+    showToast(`${a.emoji} Arrived in ${a.cityName}!`);
+    const cityId = a.cityId, vehicle = a.vehicle; travelAnim = null;
+    setTimeout(() => { vehicle.visible = false; enterCity(cityId); }, 600);
+    return;
+  }
+  const pt = a.curve.getPoint(a.t); a.vehicle.position.copy(pt);
+  const nextPt = a.curve.getPoint(Math.min(a.t+0.02,0.99));
+  const dir = new THREE.Vector3().subVectors(nextPt, pt).normalize();
+  if (dir.length()>0.001) { a.vehicle.lookAt(pt.clone().add(dir)); if (a.mode==='plane') a.vehicle.rotateZ(Math.sin(a.t*10)*0.25); }
+}
+
+// ---- LLM-generated booking options ----
+const bookingData = {
+  sf: {
+    flights: [
+      { name: 'China Eastern MU589', detail: 'PVG→SFO · 11h direct · Departs 10:00 AM', price: '$680', tag: 'Best value' },
+      { name: 'United Airlines UA858', detail: 'PVG→SFO · 11.5h direct · Departs 1:30 PM', price: '$750', tag: 'More legroom' },
+      { name: 'Cathay Pacific CX870', detail: 'PVG→HKG→SFO · 15h · Departs 8:00 AM', price: '$550', tag: 'Cheapest' },
+    ],
+    hotels: [
+      { name: 'Fairmont San Francisco', detail: 'Nob Hill · 4.8★ · Bay view room', price: '$320/night', tag: 'Luxury' },
+      { name: 'Hotel Zephyr', detail: 'Fisherman\'s Wharf · 4.5★ · Nautical theme', price: '$180/night', tag: 'Trendy' },
+      { name: 'HI SF Downtown', detail: 'Union Square · 4.2★ · Social hostel vibe', price: '$65/night', tag: 'Budget' },
+    ],
+    restaurants: [
+      { name: 'Omakase (Japantown)', detail: 'Traditional omakase · 4.8★ · 李薇说"比东京更甜"', price: '$$$', tag: '🍣 李薇推荐 — 比东京海胆更甜', ai: true },
+      { name: 'State Bird Provisions', detail: 'American dim-sum style · 4.6★ · Michelin star', price: '$$', tag: 'SF classic' },
+      { name: 'La Taqueria (Mission)', detail: 'Legendary burritos · 4.7★ · No rice, all flavor', price: '$', tag: 'Local favorite' },
+    ],
+    attractions: [
+      { name: 'Golden Gate Bridge', detail: 'Walk/bike across · 1.7 miles · 李薇:"雾里像悬空城市"', price: 'Free', tag: 'Must do · 李薇认证' },
+      { name: 'Alcatraz Island', detail: 'Former prison tour · Ferry ride · Audio guide', price: '$41', tag: 'History · 李薇:提前2周订票' },
+      { name: 'Ferry Building Marketplace', detail: 'Artisan food hall · Bay views · Sat farmers market', price: 'Free entry', tag: 'Foodie · 李薇:周六必去' },
+      { name: 'SF Hackathon @渔人码头', detail: '8/12-14 · 48hr build · 匹配你3次参赛经历!', price: 'Free', tag: '💻 时间完美重叠!', match: true },
+    ],
+    friends: [
+      { name: 'Alex Chen', detail: 'College roommate · Lives in Mission · "Best dim sum in Richmond!"', avail: true },
+      { name: 'Priya Mehta', detail: 'Ex-colleague @ Stripe · SoMa · "Free this weekend — hike + food?"', avail: true },
+      { name: 'Marcus Williams', detail: 'Startup founder · Dogpatch · "Come see our new office!"', avail: false },
+    ],
+  },
+};
+
+// Generate mock data for other cities
+function genBookingData(cityId) {
+  const name = cityPositions[cityId]?.name || cityId;
+  return {
+    flights: [
+      { name: 'China Eastern MU500', detail: `PVG→${name.toUpperCase().slice(0,3)} · 12h · Departs 9:00 AM`, price: '$720', tag: 'Direct' },
+      { name: 'Air China CA981', detail: `PVG→PEK→${name.toUpperCase().slice(0,3)} · 16h · Departs 7:00 AM`, price: '$580', tag: '1 stop' },
+      { name: 'Delta DL280', detail: `PVG→${name.toUpperCase().slice(0,3)} · 13h · Departs 3:00 PM`, price: '$820', tag: 'Premium' },
+    ],
+    hotels: [
+      { name: `Grand ${name} Hotel`, detail: 'City center · 4.7★ · Skyline view', price: '$280/night', tag: 'Luxury' },
+      { name: `${name} Boutique Inn`, detail: 'Old town · 4.4★ · Local character', price: '$150/night', tag: 'Boutique' },
+      { name: `${name} Hostel Central`, detail: 'Downtown · 4.1★ · Social', price: '$50/night', tag: 'Budget' },
+    ],
+    restaurants: [
+      { name: `Best ${name} Kitchen`, detail: 'Local cuisine · 4.6★', price: '$$', tag: 'Local' },
+      { name: 'Le Bistro', detail: 'French fusion · 4.5★', price: '$$$', tag: 'Fine dining' },
+      { name: 'Street Eats Market', detail: 'Food stalls · 4.3★', price: '$', tag: 'Casual' },
+    ],
+    attractions: [
+      { name: `${name} Old Town`, detail: 'Historic district · Walking tour', price: 'Free', tag: 'Must do' },
+      { name: `${name} Museum`, detail: 'Art & history · Audio guide', price: '$15', tag: 'Culture' },
+      { name: `Central Park`, detail: 'Green space · Picnic spots', price: 'Free', tag: 'Nature' },
+    ],
+    friends: [
+      { name: 'Local Friend #1', detail: 'Ex-colleague · Lives downtown', avail: true },
+      { name: 'Local Friend #2', detail: 'College friend · Suburbs', avail: Math.random() > 0.5 },
+    ],
+  };
+}
+
+// ---- Booking Panel ----
+let bookingState = { cityId: null, selections: {} };
+
+// ---- City enter (after travel) ----
+async function enterCity(cityId) {
+  if (currentLevel === cityId) return;
+  currentLevel = cityId;
+  toggleWorldLevel(false);
+  buildCityBoard(cityId);
+  updateCardsForCity(cityId);
+  document.getElementById('level-label').textContent = `🏙️ ${cityPositions[cityId].name}`;
+  document.getElementById('back-btn').style.display = 'inline-block';
+  document.getElementById('status-msg').textContent = `📍 ${cityPositions[cityId].name} — explore the city`;
+  addChatMessage('system', `📍 <strong>Arrived in ${cityPositions[cityId].name}!</strong><br>基于你的记忆图谱（系统设计 + 3D可视化 + 咖啡馆远程办公）和匹配用户 <strong>李薇</strong> 的 SF 日记，已生成交叉推荐。`);
+  addChatMessage('ai', `🧠 <strong>DeepSeek thinking:</strong><br>1. Pull 你的记忆: 北京·东京 + 3场Hackathon → extract: [系统设计] [3D可视化] [轻框架] [远程办公]<br>2. Search Graph → found 李薇 @VitaWei (82% match: 建筑+咖啡+步行)<br>3. Load 李薇的 SF 日记 → Sightglass 咖啡、Japantown omakase、金门大桥<br>4. Cross-reference: 你爱建筑 → SF金门大桥+ArtDeco; 你爱咖啡工作 → Sightglass; 李薇说 omakase 比东京更甜<br>5. Generate: flights, hotels, restaurants, friends → right panel ↑`);
+  animateCameraTo(0, 12, 2, 0, 0.5, 0);
+}
+
+function buildCityBoard(cityId) {
+  if (cityBoards[cityId]) { scene.remove(cityBoards[cityId]); disposeGroup(cityBoards[cityId]); }
+
+  const group = new THREE.Group();
+  group.name = `cityBoard-${cityId}`;
+  const data = bookingData[cityId] || genBookingData(cityId);
+
+  // Ground
+  const groundGeo = new THREE.CylinderGeometry(8, 8.3, 0.5, 64);
+  const groundMesh = new THREE.Mesh(groundGeo, new THREE.MeshStandardMaterial({ color: 0x3d3a55, roughness: 0.3, metalness: 0.4 }));
+  groundMesh.position.y = -0.5; group.add(groundMesh);
+
+  // Gold rim
+  const crGeo = new THREE.TorusGeometry(8.15, 0.2, 8, 80);
+  const crMesh = new THREE.Mesh(crGeo, new THREE.MeshStandardMaterial({ color: 0xc9a96e, roughness: 0.25, metalness: 0.75, emissive: 0x332200, emissiveIntensity: 0.6 }));
+  crMesh.rotation.x = -Math.PI/2; crMesh.position.y = -0.25; group.add(crMesh);
+
+  // Grid
+  const gridMesh = new THREE.PolarGridHelper(7.5, 20, 16, 40, 0x554466, 0x443355);
+  gridMesh.position.y = -0.24; group.add(gridMesh);
+
+  // Combine all items
+  const items = [];
+  data.attractions.forEach(a => items.push({ ...a, cat: 'attraction', emoji: a.name.includes('Bridge') ? '🌉' : a.name.includes('Alcatraz') ? '🏝️' : a.name.includes('Hackathon') ? '💻' : '🏛️' }));
+  data.restaurants.forEach(r => items.push({ ...r, cat: 'restaurant', emoji: '🍽️', ai: r.ai }));
+  data.friends.filter(f => f.avail).forEach(f => items.push({ ...f, cat: 'friend', emoji: '👤' }));
+
+  const radius = 6.5;
+  items.forEach((item, i) => {
+    const angle = (i / items.length) * Math.PI * 2 - Math.PI / 2;
+    const piece = new THREE.Group();
+    piece.position.set(Math.cos(angle) * radius, 0, Math.sin(angle) * radius);
+
+    const color = item.cat === 'friend' ? 0xff9944 : item.cat === 'restaurant' ? 0xee6644 : 0x5599cc;
+    const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.6, 1.3, 16), new THREE.MeshStandardMaterial({ color, roughness: 0.2, metalness: 0.4, emissive: color, emissiveIntensity: 0.4 }));
+    pillar.position.y = 0.65; pillar.castShadow = true; piece.add(pillar);
+
+    // Icon
+    const iconDiv = document.createElement('div');
+    iconDiv.textContent = item.emoji || '📍'; iconDiv.style.fontSize = '30px';
+    const iconCS = new CSS2DObject(iconDiv); iconCS.position.set(0, 1.6, 0); piece.add(iconCS);
+
+    // Name
+    const nameDiv = document.createElement('div');
+    nameDiv.textContent = item.name; nameDiv.style.cssText = 'color:#fff;font-size:14px;font-weight:600;text-shadow:0 0 12px rgba(0,0,0,0.9)';
+    const nameCS = new CSS2DObject(nameDiv); nameCS.position.set(0, 2.1, 0); piece.add(nameCS);
+
+    // Price
+    if (item.price) {
+      const priceDiv = document.createElement('div');
+      priceDiv.textContent = item.price; priceDiv.style.cssText = 'color:#ccc;font-size:11px';
+      const priceCS = new CSS2DObject(priceDiv); priceCS.position.set(0, 2.35, 0); piece.add(priceCS);
+    }
+    // AI glow
+    if (item.ai) {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.05, 8, 32), new THREE.MeshStandardMaterial({ color: 0x9944ff, roughness: 0.15, metalness: 0.5, emissive: 0x9944ff, emissiveIntensity: 0.9 }));
+      ring.rotation.x = -Math.PI/2; ring.position.y = 0.3; ring.userData = { isGlowRing: true }; piece.add(ring);
+    }
+    group.add(piece);
+  });
+
+  // Center pillar
+  const centerGeo = new THREE.CylinderGeometry(0.9, 1.0, 1.2, 32);
+  const centerMesh = new THREE.Mesh(centerGeo, new THREE.MeshStandardMaterial({ color: 0xc9a96e, roughness: 0.15, metalness: 0.7, emissive: 0x332200, emissiveIntensity: 0.7 }));
+  centerMesh.position.y = 0.6; group.add(centerMesh);
+
+  // Center glow sphere
+  const sphereGeo = new THREE.SphereGeometry(0.5, 20, 20);
+  const sphereMesh = new THREE.Mesh(sphereGeo, new THREE.MeshStandardMaterial({ color: 0xffcc44, roughness: 0.1, metalness: 0.25, emissive: 0xffaa00, emissiveIntensity: 1.2 }));
+  sphereMesh.position.y = 1.4; group.add(sphereMesh);
+
+  // City label
+  const cl = document.createElement('div'); cl.textContent = '🏙️ ' + cityPositions[cityId].name;
+  cl.style.cssText = 'color:#e8d5b7;font-size:26px;font-weight:700;text-shadow:0 0 30px rgba(200,180,140,0.7)';
+  const clCS = new CSS2DObject(cl); clCS.position.set(0, 2.3, 0); group.add(clCS);
+
+  group.position.set(0, 0, 0);
+  scene.add(group);
+  cityBoards[cityId] = group;
+}
+
+const citySelections = {};
+
+function updateCardsForCity(cityId) {
+  const data = bookingData[cityId] || genBookingData(cityId);
+  if (!citySelections[cityId]) citySelections[cityId] = {};
+  const sel = citySelections[cityId];
+  const cityName = cityPositions[cityId].name;
+
+  const categories = [
+    { id: 'flights', icon: '✈️', title: 'Flights to ' + cityName, items: data.flights, key: 'flight' },
+    { id: 'hotels', icon: '🏨', title: 'Hotels', items: data.hotels, key: 'hotel' },
+    { id: 'restaurants', icon: '🍽️', title: 'Restaurants', items: data.restaurants, key: 'restaurant' },
+    { id: 'attractions', icon: '🎯', title: 'Attractions', items: data.attractions, key: 'attraction' },
+    { id: 'friends', icon: '👋', title: 'Friends in Town', items: data.friends, key: 'friend' },
+  ];
+
+  let html = '<h3 style="color:#c9a96e;margin-bottom:12px">🏙️ ' + cityName + '</h3>';
+
+  categories.forEach(cat => {
+    if (!cat.items || cat.items.length === 0) return;
+    const selIdx = sel[cat.key];
+    html += '<div style="margin-bottom:14px;border:1px solid rgba(200,180,140,0.12);border-radius:12px;padding:10px;background:rgba(20,20,40,0.5)">';
+    html += '<div style="color:#aaa;font-size:11px;margin-bottom:6px;display:flex;align-items:center;gap:6px"><span style="font-size:16px">' + cat.icon + '</span> ' + cat.title + '</div>';
+    cat.items.forEach((item, i) => {
+      const picked = selIdx === i;
+      const bg = picked ? 'rgba(200,180,140,0.12)' : 'rgba(30,30,50,0.5)';
+      const border = picked ? '#c9a96e' : 'rgba(200,180,140,0.1)';
+      const btnBg = picked ? 'rgba(200,180,140,0.2)' : 'transparent';
+      const btnColor = picked ? '#c9a96e' : '#888';
+      const btnBorder = picked ? '#c9a96e' : 'rgba(200,180,140,0.3)';
+      const btnText = picked ? '✓ Added' : '+ Add to Trip';
+      html += '<div style="padding:8px 10px;margin:4px 0;border-radius:8px;border:1px solid ' + border + ';background:' + bg + ';transition:all 0.15s">';
+      html += '<div style="display:flex;justify-content:space-between;align-items:flex-start">';
+      html += '<div style="flex:1;min-width:0">';
+      html += '<div style="font-weight:600;font-size:12px;color:#e8d5b7">' + item.name + '</div>';
+      html += '<div style="color:#888;font-size:10px;margin-top:2px">' + item.detail + '</div>';
+      if (item.tag) {
+        const tagBg = item.ai ? 'rgba(140,60,200,0.3)' : 'rgba(60,140,80,0.3)';
+        const tagColor = item.ai ? '#c8f' : '#8c8';
+        html += '<span style="display:inline-block;font-size:9px;padding:2px 6px;border-radius:6px;margin-top:3px;background:' + tagBg + ';color:' + tagColor + '">' + item.tag + '</span>';
+      }
+      html += '</div>';
+      html += '<div style="text-align:right;margin-left:8px;flex-shrink:0">';
+      html += '<div style="color:#c9a96e;font-weight:600;font-size:12px;margin-bottom:4px">' + item.price + '</div>';
+      html += "<button onclick=\"window.pickCityOption('"+cityId+"','"+cat.key+"',"+i+");event.stopPropagation()\" style=\"padding:4px 10px;border-radius:6px;border:1px solid "+btnBorder+";background:"+btnBg+";color:"+btnColor+";font-size:10px;cursor:pointer;white-space:nowrap;transition:all 0.15s\">"+btnText+"</button>";
+      html += '</div></div></div>';
+    });
+    html += '</div>';
+  });
+
+  html += "<button onclick=\"window.confirmCityBooking('"+cityId+"')\" style=\"width:100%;padding:10px;border-radius:10px;border:none;background:linear-gradient(135deg,#c9a96e,#a08040);color:#1a1a2e;font-weight:700;font-size:13px;cursor:pointer;margin-top:4px\">✅ Confirm Booking</button>";
+
+  document.getElementById('cards-panel').innerHTML = html;
+}
+
+window.pickCityOption = function(cityId, key, idx) {
+  if (!citySelections[cityId]) citySelections[cityId] = {};
+  citySelections[cityId][key] = citySelections[cityId][key] === idx ? undefined : idx;
+  updateCardsForCity(cityId);
+};
+
+window.confirmCityBooking = function(cityId) {
+  const sel = citySelections[cityId] || {};
+  const count = Object.values(sel).filter(v => v !== undefined).length;
+  showToast('✅ Booked ' + count + ' items for ' + cityPositions[cityId].name + '!');
+  addChatMessage('user', '✅ <strong>Confirmed!</strong> Booked ' + count + ' items for ' + cityPositions[cityId].name);
+  addChatMessage('ai', '🧠 <strong>DeepSeek:</strong><br>Awesome! I\'ve created Step nodes for your ' + count + ' selections. Your trip to ' + cityPositions[cityId].name + ' is taking shape. Want me to plan your daily itinerary?');
+  buildCityBoard(cityId);
+};
+
+function updateCardsForWorld() {
+  const cities = [
+    { id: 'nyc', key: '1', emoji: '🗽', name: 'New York', stars: '★★☆', tag: 'walkable' },
+    { id: 'sf', key: '2', emoji: '🌉', name: 'San Francisco', stars: '★★★', tag: 'walkable' },
+    { id: 'la', key: '3', emoji: '🌴', name: 'Los Angeles', stars: '★☆☆', tag: 'car-city' },
+    { id: 'paris', key: '4', emoji: '🗼', name: 'Paris', stars: '★★★', tag: 'walkable' },
+    { id: 'rome', key: '5', emoji: '🏛', name: 'Rome', stars: '★★☆', tag: 'walkable' },
+  ];
+  document.getElementById('cards-panel').innerHTML = `
+    <h3>DESTINATIONS</h3>
+    ${cities.map(c => `<div class="city-card" data-city="${c.id}"><div class="name"><span style="color:#666;font-size:10px">[${c.key}]</span> ${c.emoji} ${c.name}</div><div class="match"><span class="stars">${c.stars}</span> ${c.tag}</div></div>`).join('')}
+  `;
+  bindCityCards();
+}
+
+// ---- Helpers ----
+function toggleWorldLevel(show) {
+  ['worldBoard','worldRim'].forEach(n => scene.traverse(c => { if (c.name===n) c.visible = show; }));
+  if (shGroup) shGroup.visible = show;
+  scene.traverse(c => { if (c.name==='regionGroup') c.visible = show; });
+  Object.values(landmarks).forEach(l => l.visible = show);
+  routeLines.forEach(r => r.visible = show);
+  if (ocean) ocean.visible = show;
+  if (gridHelper) gridHelper.visible = show;
+}
+function disposeGroup(group) {
+  group.traverse(c => { if (c.geometry) c.geometry.dispose(); if (c.material) { if (Array.isArray(c.material)) c.material.forEach(m=>m.dispose()); else c.material.dispose(); } });
+}
+function exitCity() {
+  if (isAnimating) return;
+  const cid = currentLevel;
+  currentLevel = 'world';
+  if (cid && cityBoards[cid]) { scene.remove(cityBoards[cid]); disposeGroup(cityBoards[cid]); delete cityBoards[cid]; }
+  toggleWorldLevel(true);
+  updateCardsForWorld();
+  document.getElementById('level-label').textContent = '🌍 WORLD BOARD';
+  document.getElementById('back-btn').style.display = 'none';
+  document.getElementById('status-msg').textContent = 'Click a city to plan your trip | 1-5 Keys';
+  animateCameraTo(18, 22, 26, 0, 0.5, 0);
+}
+let cameraAnim = null;
+function animateCameraTo(x,y,z,tx,ty,tz) {
+  const sp = camera.position.clone(), st = controls.target.clone();
+  cameraAnim = { sp, ep: new THREE.Vector3(x,y,z), st, et: new THREE.Vector3(tx,ty,tz), start: performance.now(), dur: 1500 };
+}
+function updateCameraAnim(now) {
+  if (!cameraAnim) return;
+  const t = Math.min((now-cameraAnim.start)/cameraAnim.dur, 1);
+  const e = t<0.5 ? 2*t*t : -1+(4-2*t)*t;
+  camera.position.lerpVectors(cameraAnim.sp, cameraAnim.ep, e);
+  controls.target.lerpVectors(cameraAnim.st, cameraAnim.et, e);
+  if (t>=1) cameraAnim = null;
+}
+function showToast(msg) {
+  const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// Tab switching
+document.querySelectorAll('.chat-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.chat-tab').forEach(t => { t.classList.remove('active'); t.style.borderBottomColor = 'transparent'; t.style.color = '#666'; });
+    tab.classList.add('active'); tab.style.borderBottomColor = '#c9a96e'; tab.style.color = '#c9a96e';
+    const isDiary = tab.dataset.tab === 'diary';
+    document.getElementById('chat-messages').style.display = isDiary ? 'none' : 'flex';
+    document.getElementById('diary-panel').style.display = isDiary ? 'flex' : 'none';
+    document.getElementById('chat-input-row').style.display = isDiary ? 'none' : 'flex';
+  });
+});
+
+// Chat panel
+function addChatMessage(type, text) {
+  const container = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = 'chat-msg ' + type;
+  const now = new Date();
+  const time = now.getHours().toString().padStart(2,'0') + ':' + now.getMinutes().toString().padStart(2,'0');
+  div.innerHTML = text + '<div class="time">' + time + '</div>';
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+document.getElementById('chat-send-btn').addEventListener('click', () => {
+  const field = document.getElementById('chat-field');
+  const text = field.value.trim();
+  if (!text) return;
+  addChatMessage('user', text);
+  field.value = '';
+
+  // Simulate AI response
+  setTimeout(() => {
+    if (text.toLowerCase().includes('hotel') || text.toLowerCase().includes('sf')) {
+      addChatMessage('ai', '🧠 <strong>DeepSeek:</strong><br>Found 3 hotels in SF. Fairmont Nob Hill ($320/night, 4.8★) is the best match — you loved walkable areas in Tokyo and Nob Hill is central. Showing options in the right panel.');
+    } else if (text.toLowerCase().includes('flight') || text.toLowerCase().includes('fly')) {
+      addChatMessage('ai', '🧠 <strong>DeepSeek:</strong><br>Searching flights PVG→SFO. China Eastern MU589 ($680, 11h direct) is the best value. Option updated in the panel.');
+    } else if (text.toLowerCase().includes('friend') || text.toLowerCase().includes('visit')) {
+      addChatMessage('ai', '🧠 <strong>DeepSeek:</strong><br>Checking your social graph... Found 2 friends in SF: Alex Chen (Mission) and Priya Mehta (SoMa). Added to the Friends section.');
+    } else {
+      addChatMessage('ai', '🧠 <strong>DeepSeek:</strong><br>Good idea! I\'ve updated the options in the right panel. Pick what you like and click "Add to Trip".');
+    }
+  }, 800);
+});
+
+document.getElementById('chat-field').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') document.getElementById('chat-send-btn').click();
+});
+
+// ---- Bind events ----
+function bindCityCards() {
+  document.querySelectorAll('.city-card[data-city]').forEach(card => {
+    card.addEventListener('click', async () => {
+      if (isAnimating || currentLevel !== 'world') return;
+      document.querySelectorAll('.city-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      const cityId = card.dataset.city;
+      await startTravelToCity(cityId, 'plane');
+    });
+  });
+}
+bindCityCards();
+
+renderer.domElement.addEventListener('dblclick', async (e) => {
+  if (isAnimating || currentLevel !== 'world') return;
+  const rect = renderer.domElement.getBoundingClientRect();
+  const raycaster = new THREE.Raycaster();
+  raycaster.setFromCamera(new THREE.Vector2(((e.clientX-rect.left)/rect.width)*2-1, -((e.clientY-rect.top)/rect.height)*2+1), camera);
+  const hits = raycaster.intersectObjects(Object.values(landmarks), true);
+  if (hits.length > 0) {
+    let obj = hits[0].object;
+    while (obj && !obj.userData?.id) obj = obj.parent;
+    if (obj?.userData?.id) {
+      const cityId = obj.userData.id;
+      await startTravelToCity(cityId, 'plane');
+    }
+  }
+});
+
+document.getElementById('back-btn').addEventListener('click', exitCity);
+
+// ---- Keyboard ----
+window.addEventListener('keydown', async (e) => {
+  if (isAnimating) return;
+  if (currentLevel !== 'world') {
+    if (e.key === 'b' || e.key === '0' || e.key === 'w') exitCity();
+    return;
+  }
+  const idx = parseInt(e.key) - 1;
+  const cityKeys = ['nyc', 'sf', 'la', 'paris', 'rome'];
+  if (idx >= 0 && idx < cityKeys.length) {
+    document.querySelectorAll('.city-card').forEach(c => c.classList.remove('selected'));
+    const card = document.querySelector(`.city-card[data-city="${cityKeys[idx]}"]`);
+    if (card) card.classList.add('selected');
+    await startTravelToCity(cityKeys[idx], 'plane');
+  }
+});
+
+// ---- Stars ----
+const starsGeo = new THREE.BufferGeometry();
+const sp = new Float32Array(800*3);
+for (let i=0;i<800;i++) { sp[i*3]=(Math.random()-0.5)*55; sp[i*3+1]=5+Math.random()*18; sp[i*3+2]=(Math.random()-0.5)*40; }
+starsGeo.setAttribute('position', new THREE.BufferAttribute(sp, 3));
+const stars = new THREE.Points(starsGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.04, transparent: true, opacity: 0.5 }));
+scene.add(stars);
+
+// ---- Render ----
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const dt = Math.min(clock.getDelta(), 0.1), now = performance.now(), time = now*0.001;
+  controls.update();
+  updateCameraAnim(now);
+  updateTravelAnim(dt);
+  scene.traverse(c => { if (c.userData?.isGlowRing) { c.scale.setScalar(1+Math.sin(time*3)*0.15); c.material.emissiveIntensity=0.5+Math.sin(time*3)*0.3; } });
+  stars.rotation.y += dt*0.015;
+  renderer.render(scene, camera);
+  labelRenderer.render(scene, camera);
+}
+animate();
+window.addEventListener('resize', () => {
+  camera.aspect = container.clientWidth/container.clientHeight; camera.updateProjectionMatrix();
+  renderer.setSize(container.clientWidth, container.clientHeight);
+  labelRenderer.setSize(container.clientWidth, container.clientHeight);
+});
+</script>
+</body>
+</html>

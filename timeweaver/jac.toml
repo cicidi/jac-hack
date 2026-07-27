@@ -1,0 +1,37 @@
+[project]
+name = "timeweaver"
+version = "0.1.0"
+description = "TimeWeaver — 3D journey board with memory/plan graph and LLM"
+entry-point = "main.jac"
+kind = "web"
+jac-version = "==0.34.7"
+
+[jac-shadcn]
+style = "nova"
+baseColor = "zinc"
+theme = "orange"
+font = "figtree"
+radius = "large"
+
+[dependencies]
+
+[dependencies.npm]
+three = "^0.160.0"
+react = "^18.2.0"
+react-dom = "^18.2.0"
+
+[dependencies.npm.dev]
+vite = "^6.4.1"
+"@vitejs/plugin-react" = "^4.2.1"
+
+[dev-dependencies]
+watchdog = ">=3.0.0"
+
+[serve]
+port = 8098
+base_route_app = "app"
+
+[client.app_meta_data]
+title = "TimeWeaver"
+description = "3D Journey Board — memories and plans on a graph"
+theme_color = "#1a1a2e"
